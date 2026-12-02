@@ -206,6 +206,30 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .st .note{font-size:.76rem;color:var(--graphite);line-height:1.5}
 .stfoot{margin-top:26px;font-size:.82rem;color:var(--graphite);max-width:80ch;line-height:1.6}
 @media (max-width:1020px){.stgrid{grid-template-columns:1fr}}
+
+/* regional lanes */
+.lanes{background:var(--ink2);color:var(--white);padding:110px 0;position:relative;overflow:hidden}
+.lanes::before{content:"";position:absolute;left:-15%;bottom:-40%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(201,105,58,.18),transparent 60%);pointer-events:none}
+.lanes .wrap{position:relative}
+.lanes .head{display:grid;gap:14px;margin-bottom:40px;max-width:760px}
+.lanes .kicker{color:var(--copper-lt)}
+.lanes h2{font-size:clamp(2.8rem,5.6vw,5.2rem)}
+.lanes .lead{color:rgba(255,253,249,.8);font-size:1.05rem;max-width:62ch}
+.lngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.ln-card{border-radius:12px;background:rgba(255,253,249,.04);border:1px solid var(--line-d);padding:22px;display:grid;gap:12px;min-width:0}
+.ln-card h3{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1.45rem;line-height:1.05}
+.ln-card h3 span{color:var(--copper-lt)}
+.ln-card .sub{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,253,249,.55)}
+.lrow{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line-d);font-size:.88rem}
+.lrow .dir{color:var(--copper-lt);font-weight:800}
+.lrow .r{min-width:0}
+.lrow .g{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.lrow .m{grid-column:2/-1;font-size:.72rem;color:rgba(255,253,249,.55)}
+.rt{border-radius:8px;background:rgba(201,105,58,.14);border:1px solid rgba(239,155,99,.35);padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.rt span{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,249,.8)}
+.rt b{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;font-size:1.35rem;color:var(--sun);white-space:nowrap}
+.lnfoot{margin-top:26px;font-size:.82rem;color:rgba(255,253,249,.6);max-width:80ch;line-height:1.6}
+@media (max-width:1020px){.lngrid{grid-template-columns:1fr}}
 /* fit */
 .fit{background:var(--ink2);color:var(--white);padding:110px 0;position:relative;overflow:hidden}
 .fit::before{content:"";position:absolute;right:-10%;top:-30%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(201,105,58,.22),transparent 60%);pointer-events:none}
@@ -372,7 +396,7 @@ footer a{color:#e6ded2}
 <section class="manifest" id="facts" aria-label="Carrier facts">
   <div class="wrap">
     <div class="m rv" style="--d:0"><div class="cap">Your share</div><div class="v d"><span class="num" data-count="88" data-suf="%">88%</span> of gross</div><small>JIDO keeps 12%</small></div>
-    <div class="m rv" style="--d:1"><div class="cap">Freight</div><div class="v d">OTR · 48 states</div><small>Power only · no trailer cost</small></div>
+    <div class="m rv" style="--d:1"><div class="cap">Freight</div><div class="v d">OTR + regional</div><small>CA–AZ · Florida · Georgia loops</small></div>
     <div class="m rv" style="--d:2"><div class="cap">Weekly costs</div><div class="v d"><span class="num" data-count="550" data-pre="$">$550</span></div><small>Insurance $400 · ELD $115 · IFTA $35</small></div>
     <div class="m rv" style="--d:3"><div class="cap">Real week</div><div class="v d">$8.4k–$11.3k</div><small>Earned after fuel &amp; costs</small></div>
   </div>
@@ -477,13 +501,45 @@ footer a{color:#e6ded2}
   </div>
 </section>
 
+<!-- REGIONAL LANES -->
+<section class="lanes" id="lanes">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker cap rv">Short, repeat freight</div>
+      <h2 class="d rv" style="--d:1">Our regional<br>lanes</h2>
+      <p class="lead rv" style="--d:2">Besides OTR, we run the same short lanes again and again in three regions. Real loads we hauled in 2026, with the gross the load paid and your 88%.</p>
+    </div>
+    <div class="lngrid">
+      <article class="ln-card rv">
+        <div class="sub">California – Arizona loop</div>
+        <h3>Inland Empire, CA <span>⇄</span> Phoenix, AZ</h3>
+        <div><div class="lrow"><span class="dir">→</span><span class="r">Rialto, CA → Goodyear, AZ</span><span class="g">$1,725</span><span class="m">418 mi · you keep $1,518</span></div><div class="lrow"><span class="dir">→</span><span class="r">Rialto, CA → Buckeye, AZ</span><span class="g">$1,800</span><span class="m">309 mi · you keep $1,584</span></div><div class="lrow"><span class="dir">→</span><span class="r">Ontario, CA → Phoenix, AZ</span><span class="g">$1,200</span><span class="m">333 mi · you keep $1,056</span></div><div class="lrow"><span class="dir">←</span><span class="r">Chandler, AZ → Colton, CA</span><span class="g">$1,800</span><span class="m">335 mi · you keep $1,584</span></div><div class="lrow"><span class="dir">←</span><span class="r">Phoenix, AZ → Baldwin Park, CA</span><span class="g">$900</span><span class="m">445 mi · you keep $792</span></div></div>
+        <div class="rt"><span>Example round trip · 753 mi · your 88%</span><b>$3,102</b></div>
+      </article>
+      <article class="ln-card rv">
+        <div class="sub">Florida loop</div>
+        <h3>Tampa Bay <span>⇄</span> South Florida</h3>
+        <div><div class="lrow"><span class="dir">→</span><span class="r">Lakeland, FL → Boynton Beach, FL</span><span class="g">$800</span><span class="m">181 mi · you keep $704</span></div><div class="lrow"><span class="dir">→</span><span class="r">Lakeland, FL → Miami, FL</span><span class="g">$1,050</span><span class="m">295 mi · you keep $924</span></div><div class="lrow"><span class="dir">→</span><span class="r">Plant City, FL → West Palm Beach, FL</span><span class="g">$1,000</span><span class="m">243 mi · you keep $880</span></div><div class="lrow"><span class="dir">←</span><span class="r">Miami, FL → Tampa, FL</span><span class="g">$600</span><span class="m">273 mi · you keep $528</span></div><div class="lrow"><span class="dir">←</span><span class="r">Doral, FL → Tampa, FL</span><span class="g">$600</span><span class="m">314 mi · you keep $528</span></div></div>
+        <div class="rt"><span>Example round trip · 568 mi · your 88%</span><b>$1,452</b></div>
+      </article>
+      <article class="ln-card rv">
+        <div class="sub">Georgia loop</div>
+        <h3>Atlanta <span>⇄</span> Savannah, GA</h3>
+        <div><div class="lrow"><span class="dir">→</span><span class="r">Hapeville, GA → Savannah, GA</span><span class="g">$1,040</span><span class="m">you keep $915</span></div><div class="lrow"><span class="dir">←</span><span class="r">Homerville, GA → Powder Springs, GA</span><span class="g">$850–$1,100</span><span class="m">run 3 times · you keep $748–$968</span></div><div class="lrow"><span class="dir">←</span><span class="r">Rincon, GA → Lithia Springs, GA</span><span class="g">$1,100</span><span class="m">you keep $968</span></div></div>
+        <div class="rt"><span>Round trip $1,900–$2,100 · your 88%</span><b>$1,672–$1,848</b></div>
+      </article>
+    </div>
+    <p class="lnfoot">Loads and rates are real JIDO loads from 2026. Rates change with the market and load availability, so they are examples, not a promise. Fuel and your weekly costs ($550) come out of your share.</p>
+  </div>
+</section>
+
 <!-- FIT -->
 <section class="fit">
   <div class="wrap">
     <div><div class="kicker cap rv">Is this a fit?</div><h2 class="d rv" style="--d:1">Straight answers<br>before you apply</h2></div>
     <div class="fit-cols">
       <div class="yes rv" style="--d:1"><h3 class="cap">This is for you if</h3><ul>
-        <li>You hold a valid Class A CDL</li><li>You own your tractor (or are buying it in your own name)</li><li>You want steady OTR freight across the country</li><li>You live in any state. We hire nationwide</li><li>No minimum experience required</li><li>No truck age or model limit</li></ul></div>
+        <li>You hold a valid Class A CDL</li><li>You own your tractor (or are buying it in your own name)</li><li>You want steady freight: OTR, or regional loops in CA–AZ, Florida or Georgia</li><li>You live in any state. We hire nationwide</li><li>No minimum experience required</li><li>No truck age or model limit</li></ul></div>
       <div class="no rv" style="--d:2"><h3 class="cap">This is not</h3><ul>
         <li>A company driver job with a company truck</li><li>A lease-purchase program</li><li>A staffing agency. You contract directly with the carrier, JIDO FREIGHT LLC</li></ul></div>
     </div>
@@ -541,8 +597,8 @@ footer a{color:#e6ded2}
     <div id="faqs">
       <details class="rv"><summary>Is this a company driver job?<i></i></summary><div class="ans"><p>No. This is for owner-operators who own their truck and lease it onto JIDO FREIGHT LLC's authority under a written lease agreement.</p></div></details>
       <details class="rv" style="--d:1"><summary>Do I need my own MC number?<i></i></summary><div class="ans"><p>No. Leased-on trucks run under JIDO FREIGHT LLC's operating authority, MC-1174807.</p></div></details>
-      <details class="rv" style="--d:2"><summary>What kind of freight do you haul?<i></i></summary><div class="ans"><p>Power-only general freight on OTR lanes across the country. You don\'t need a trailer and pay nothing for one. We hire owner-operators from any state.</p></div></details>
-      <details class="rv" style="--d:3"><summary>How much do I keep?<i></i></summary><div class="ans"><p>You keep 88% of each load\'s gross, and JIDO FREIGHT LLC keeps 12%. Weekly costs are $400 insurance, $115 ELD logbook and $35 IFTA, $550 in total. Fuel is your own cost: you fuel on our company card and it is deducted on your settlement. You are paid weekly, one week after the work week, and the deposit shows in your bank on Friday. Maintenance and other truck costs are yours as the owner-operator.</p></div></details>
+      <details class="rv" style="--d:2"><summary>What kind of freight do you haul?<i></i></summary><div class="ans"><p>Power-only general freight: OTR lanes across the country, plus regional loops we run again and again in California–Arizona, Florida and Georgia. You don't need a trailer and pay nothing for one. We hire owner-operators from any state.</p></div></details>
+      <details class="rv" style="--d:3"><summary>How much do I keep?<i></i></summary><div class="ans"><p>You keep 88% of each load's gross, and JIDO FREIGHT LLC keeps 12%. Weekly costs are $400 insurance, $115 ELD logbook and $35 IFTA, $550 in total. Fuel is your own cost: you fuel on our company card and it is deducted on your settlement. You are paid weekly, one week after the work week, and the deposit shows in your bank on Friday. Maintenance and other truck costs are yours as the owner-operator.</p></div></details>
       <details class="rv" style="--d:4"><summary>What are the requirements to apply?<i></i></summary><div class="ans"><p>A valid Class A CDL and your own tractor. There is no minimum experience and no truck age or model limit.</p></div></details>
       <details class="rv" style="--d:5"><summary>How do I know you are a real carrier?<i></i></summary><div class="ans"><p>Look up USDOT 3529949 on the FMCSA SAFER website. It shows our authority status, address and safety record.</p></div></details>
     </div>
@@ -567,7 +623,7 @@ requestAnimationFrame(()=>{document.body.classList.add("go");$$("#top .rv").forE
 /* headlight streaks */
 const st=$("#streaks");if(!RM)for(let i=0;i<14;i++){const e=document.createElement("i");e.style.cssText=`top:${62+Math.random()*30}%;left:${70+Math.random()*30}%;width:${80+Math.random()*180}px;--t:${2+Math.random()*2.5}s;--dl:${Math.random()*3}s`;st.appendChild(e)}
 /* ticker */
-const T=["You keep 88% of every load","Real settlements shown","OTR · 48 states","Power only","No trailer cost","Weekly pay · Friday deposit","Hiring nationwide","CDL-A + your own truck"];
+const T=["You keep 88% of every load","Real settlements shown","OTR + regional loops","Power only","No trailer cost","Weekly pay · Friday deposit","Hiring nationwide","CDL-A + your own truck"];
 $("#tick").innerHTML=[...T,...T].map(t=>`<span>${t}</span>`).join("");
 /* reveal + count-up */
 const fmt=(v,dec,pre="",suf="")=>pre+v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
