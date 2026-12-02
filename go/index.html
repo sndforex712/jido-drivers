@@ -65,6 +65,50 @@ h1 span{color:var(--copper)}
 .foot{text-align:center;font-size:.76rem;color:var(--muted);line-height:1.6;margin-top:6px}
 .foot a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.live i{animation:none}}
+
+/* inline offer blocks (everything opens inside this page) */
+details.blk{border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+details.blk[open]{border-color:rgba(239,155,99,.55)}
+details.blk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:15px 16px}
+details.blk>summary::-webkit-details-marker{display:none}
+details.blk>summary .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--card2);color:var(--copper)}
+details.blk>summary .ic svg{width:22px;height:22px}
+details.blk>summary .t{display:grid;gap:2px;min-width:0}
+details.blk>summary .t b{font-size:1rem;font-weight:800}
+details.blk>summary .t span{font-size:.8rem;color:var(--muted)}
+details.blk>summary .go{margin-left:auto;color:var(--muted)}
+details.blk>summary:focus-visible{outline:2px solid var(--sun);outline-offset:-2px}
+details.blk>summary .go{transition:transform .25s}
+details.blk[open]>summary .go{transform:rotate(90deg)}
+details.blk.primary>summary{background:linear-gradient(135deg,#d9743f,var(--copper2))}
+
+details.blk.primary>summary .t span,details.blk.primary>summary .go{color:rgba(255,255,255,.85)}
+.body{padding:4px 16px 18px;display:grid;gap:10px;font-size:.9rem;color:var(--text)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.kv span:first-child{color:var(--muted)}
+.kv b{font-weight:800}
+.tot{display:flex;justify-content:space-between;gap:12px;background:var(--ink);border-radius:10px;padding:12px 14px;align-items:center}
+.tot span{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tot b{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;font-size:1.4rem;color:var(--sun)}
+.mini{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;background:var(--card2)}
+.mini h4{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1rem;letter-spacing:.02em}
+.mini h4 small{font-family:"Manrope";font-stretch:100%;font-weight:700;font-size:.7rem;letter-spacing:.1em;color:var(--muted);margin-left:6px}
+.rt{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:.84rem;padding:4px 0}
+.rt em{font-style:normal;grid-column:1/-1;font-size:.72rem;color:var(--muted)}
+.rt b{font-variant-numeric:tabular-nums}
+.note{font-size:.76rem;color:var(--muted);line-height:1.5}
+.q{font-weight:800;margin-top:6px}
+form{display:grid;gap:10px}
+label{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+input,select{width:100%;font:inherit;font-size:1rem;padding:12px 13px;border-radius:10px;border:1px solid var(--line);background:var(--ink);color:var(--text)}
+input:focus,select:focus{outline:2px solid var(--copper);outline-offset:1px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:600}
+.consent input{width:20px;height:20px;flex:none;accent-color:var(--copper)}
+.err{display:none;color:#ff8a7a;font-size:.78rem;font-weight:700}
+.bad .err{display:block}
+.submit{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1rem;color:#fff;padding:15px;border-radius:12px;background:linear-gradient(135deg,#d9743f,var(--copper2))}
+.ok{display:none;text-align:center;padding:10px 0;color:var(--text)}
+details.blk.primary>summary .ic{background:rgba(0,0,0,.18);color:#fff}
 </style>
 </head>
 <body>
@@ -84,43 +128,82 @@ h1 span{color:var(--copper)}
     <div class="chips"><span class="chip">OTR + regional loops</span><span class="chip">Power only</span><span class="chip">No trailer cost</span><span class="chip">Paid weekly · Friday</span><span class="chip">Fuel card</span><span class="chip">Hiring from any state</span></div>
   </section>
 
-  <nav class="btns" aria-label="Actions">
-    <a class="btn primary" href="/#apply">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
-      <span class="t"><b>Apply in 2 minutes</b><span>Name, phone, state, your truck</span></span><span class="go">›</span></a>
-    <a class="btn" href="tel:+15136533844">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
-      <span class="t"><b>Call recruiting</b><span>(513) 653-3844</span></span><span class="go">›</span></a>
-    <a class="btn" href="sms:+15136533844?&amp;body=Hi%20JIDO%2C%20I%27m%20an%20owner-operator%20and%20interested%20in%20the%20%243.50%2Fmi%20lease.">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span>
-      <span class="t"><b>Text us</b><span>We reply during business hours</span></span><span class="go">›</span></a>
-    <a class="btn" href="/#settlement">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span>
-      <span class="t"><b>How your pay is built</b><span>Every deduction, line by line</span></span><span class="go">›</span></a>
-    <a class="btn" href="/#settlements">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span>
-      <span class="t"><b>Real driver settlements</b><span>3 real weeks: loads, miles, fuel, net</span></span><span class="go">›</span></a>
-    <a class="btn" href="/#lanes">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span>
-      <span class="t"><b>Our regional lanes</b><span>CA–AZ · Florida · Georgia loops</span></span><span class="go">›</span></a>
-    <a class="btn" href="/#faq">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg></span>
-      <span class="t"><b>Questions &amp; answers</b><span>Pay, freight, lease, requirements</span></span><span class="go">›</span></a>
-    <a class="btn" href="https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&amp;query_type=queryCarrierSnapshot&amp;query_param=USDOT&amp;query_string=3529949" target="_blank" rel="noopener">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-      <span class="t"><b>Check us on FMCSA</b><span>USDOT 3529949 · MC-1174807</span></span><span class="go">↗</span></a>
-  </nav>
-
-  <section class="facts" aria-label="Weekly costs">
-    <div class="fact"><small>Insurance</small><b>$400 / wk</b></div>
-    <div class="fact"><small>ELD logbook</small><b>$115 / wk</b></div>
-    <div class="fact"><small>IFTA</small><b>$35 / wk</b></div>
-    <div class="fact"><small>Requirements</small><b>CDL-A + own truck</b></div>
-  </section>
+  <div class="btns">
+    <details class="blk primary">
+      <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span class="t"><b>Apply in 2 minutes</b><span>Name, phone, state, your truck</span></span><span class="go">›</span></summary>
+      <div class="body"><form id="lf" novalidate>
+          <div class="f"><label for="n">Full name</label><input id="n" autocomplete="name" required><div class="err">Enter your name.</div></div>
+          <div class="f"><label for="ph">Mobile phone</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" required><div class="err">Enter a 10-digit US number.</div></div>
+          <div class="f"><label for="st">Home state</label><select id="st" required><option value="">Select…</option></select><div class="err">Choose your state.</div></div>
+          <div class="f"><label for="tr">Your truck (year, make)</label><input id="tr" placeholder="2021 Freightliner Cascadia"></div>
+          <div class="f"><label class="consent"><input type="checkbox" id="cs"><span>JIDO FREIGHT LLC may call, text or email me about owner-operator work. I can reply STOP anytime. Applying is free and does not guarantee a lease.</span></label><div class="err">Please allow us to contact you.</div></div>
+          <button class="submit" type="submit">Send application</button>
+        </form>
+        <div class="ok" id="ok"><b>Almost done.</b><br>Your email app opened with the application. Press Send there, or call (513) 653-3844.</div></div>
+    </details>
+    <a class="btn" href="tel:+15136533844"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="t"><b>Call recruiting</b><span>(513) 653-3844</span></span><span class="go">›</span></a>
+    <a class="btn" href="sms:+15136533844?&amp;body=Hi%20JIDO%2C%20I%27m%20an%20owner-operator%20and%20interested%20in%20your%20lease."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="t"><b>Text us</b><span>We reply during business hours</span></span><span class="go">›</span></a>
+    <details class="blk ">
+      <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><span class="t"><b>Real driver settlements</b><span>3 real weeks: loads, miles, fuel, net</span></span><span class="go">›</span></summary>
+      <div class="body"><div class="mini"><h4>Driver A<small>Nov 16–22, 2026</small></h4><div class="rt"><span>Joliet, IL → Jackson, GA</span><b>$3,300</b><em>1,051 mi</em></div><div class="rt"><span>South Carolina → Ogden, UT</span><b>$5,100</b><em>1,949 mi</em></div><div class="rt"><span>West Valley City, UT → Atlanta, GA</span><b>$5,900</b><em>1,857 mi</em></div>
+          <div class="kv"><span>Load gross</span><b>$14,300.00</b></div>
+          <div class="kv"><span>Driver's 88%</span><b>$12,584.00</b></div>
+          <div class="kv"><span>Fuel</span><b>−$3,594.59</b></div>
+          <div class="kv"><span>Weekly costs</span><b>−$550.00</b></div>
+          <div class="tot"><span>Earned this week</span><b>$8,439.41</b></div></div><div class="mini"><h4>Driver B<small>Nov 16–22, 2026</small></h4><div class="rt"><span>Savannah, GA → Kent, WA</span><b>$6,400</b><em>2,918 mi</em></div><div class="rt"><span>Oregon City, OR → Fort Myers, FL</span><b>$11,000</b><em>3,231 mi</em></div>
+          <div class="kv"><span>Load gross</span><b>$17,400.00</b></div>
+          <div class="kv"><span>Driver's 88%</span><b>$15,312.00</b></div>
+          <div class="kv"><span>Fuel</span><b>−$3,478.47</b></div>
+          <div class="kv"><span>Weekly costs</span><b>−$550.00</b></div>
+          <div class="tot"><span>Earned this week</span><b>$11,283.53</b></div><p class="note">Check paid $7,962.35; $3,321.18 was paid earlier in the week as advances.</p></div><div class="mini"><h4>Driver C<small>Nov 16–22, 2026</small></h4><div class="rt"><span>Vancouver, WA → Bridgeton, NJ</span><b>$8,200</b><em>2,918 mi</em></div><div class="rt"><span>Bethlehem, PA → Baton Rouge, LA</span><b>$3,500</b><em>1,374 mi</em></div><div class="rt"><span>Opelousas, LA → Poteet, TX</span><b>$1,200</b><em>510 mi</em></div><div class="rt"><span>Eagle Pass, TX → Fort Collins, CO</span><b>$3,000</b><em>1,049 mi</em></div>
+          <div class="kv"><span>Load gross</span><b>$15,900.00</b></div>
+          <div class="kv"><span>Driver's 88%</span><b>$13,992.00</b></div>
+          <div class="kv"><span>Fuel</span><b>−$3,669.97</b></div>
+          <div class="kv"><span>Weekly costs</span><b>−$550.00</b></div>
+          <div class="tot"><span>Earned this week</span><b>$9,772.03</b></div></div><p class="note">Copied from real JIDO settlement statements; names, unit numbers and card details removed. Truck payment, maintenance and tires not included. Every week is different; not a promise of future pay.</p></div>
+    </details>
+    <details class="blk ">
+      <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span class="t"><b>Our regional lanes</b><span>CA–AZ · Florida · Georgia loops</span></span><span class="go">›</span></summary>
+      <div class="body"><div class="mini"><h4>CA ⇄ Phoenix, AZ</h4><div class="rt"><span>→ Rialto, CA → Goodyear, AZ</span><b>$1,725</b><em>418 mi · you keep $1,518</em></div><div class="rt"><span>→ Rialto, CA → Buckeye, AZ</span><b>$1,800</b><em>309 mi · you keep $1,584</em></div><div class="rt"><span>→ Ontario, CA → Phoenix, AZ</span><b>$1,200</b><em>333 mi · you keep $1,056</em></div><div class="rt"><span>← Chandler, AZ → Colton, CA</span><b>$1,800</b><em>335 mi · you keep $1,584</em></div><div class="rt"><span>← Phoenix, AZ → Baldwin Park, CA</span><b>$900</b><em>445 mi · you keep $792</em></div><div class="tot"><span>Round trip 753 mi · your 88%</span><b>$3,102</b></div></div><div class="mini"><h4>Tampa Bay ⇄ South Florida</h4><div class="rt"><span>→ Lakeland → Boynton Beach</span><b>$800</b><em>181 mi · you keep $704</em></div><div class="rt"><span>→ Lakeland → Miami</span><b>$1,050</b><em>295 mi · you keep $924</em></div><div class="rt"><span>→ Plant City → West Palm Beach</span><b>$1,000</b><em>243 mi · you keep $880</em></div><div class="rt"><span>← Miami → Tampa</span><b>$600</b><em>273 mi · you keep $528</em></div><div class="rt"><span>← Doral → Tampa</span><b>$600</b><em>314 mi · you keep $528</em></div><div class="tot"><span>Round trip 568 mi · your 88%</span><b>$1,452</b></div></div><div class="mini"><h4>Atlanta ⇄ Savannah, GA</h4><div class="rt"><span>→ Hapeville → Savannah</span><b>$1,040</b><em>you keep $915</em></div><div class="rt"><span>← Homerville → Powder Springs</span><b>$850–$1,100</b><em>you keep $748–$968</em></div><div class="rt"><span>← Rincon → Lithia Springs</span><b>$1,100</b><em>you keep $968</em></div><div class="tot"><span>Round trip · your 88%</span><b>$1,672–$1,848</b></div></div><p class="note">Real JIDO loads from 2026. Rates change with the market; examples, not a promise.</p></div>
+    </details>
+    <details class="blk ">
+      <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><span class="t"><b>How your pay is built</b><span>88%, weekly costs, fuel, payday</span></span><span class="go">›</span></summary>
+      <div class="body"><div class="kv"><span>You keep of every load</span><b>88%</b></div>
+        <div class="kv"><span>JIDO keeps</span><b>12%</b></div>
+        <div class="kv"><span>Insurance / week</span><b>$400</b></div>
+        <div class="kv"><span>ELD logbook / week</span><b>$115</b></div>
+        <div class="kv"><span>IFTA / week</span><b>$35</b></div>
+        <div class="kv"><span>Trailer</span><b>$0 · power only</b></div>
+        <div class="kv"><span>Fuel</span><b>Yours · on our fuel card</b></div>
+        <div class="kv"><span>Paid</span><b>Weekly · Friday deposit</b></div>
+        <p class="note">You get the lease agreement and a sample settlement in writing before you decide.</p></div>
+    </details>
+    <details class="blk ">
+      <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></svg></span><span class="t"><b>Questions &amp; answers</b><span>Lease, MC, freight, requirements</span></span><span class="go">›</span></summary>
+      <div class="body"><p class="q">Is this a company driver job?</p><p>No. You own your truck and lease it onto JIDO FREIGHT LLC's authority (MC-1174807).</p>
+        <p class="q">Do I need my own MC?</p><p>No. You run under our authority.</p>
+        <p class="q">What freight?</p><p>Power-only general freight: OTR nationwide plus regional loops in CA–AZ, Florida and Georgia. No trailer needed.</p>
+        <p class="q">Requirements?</p><p>Valid Class A CDL and your own tractor. No minimum experience, no truck age limit.</p>
+        <p class="q">Any fee to apply?</p><p>No. We never charge applicants.</p></div>
+    </details>
+    <a class="btn" href="https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&amp;query_type=queryCarrierSnapshot&amp;query_param=USDOT&amp;query_string=3529949" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="t"><b>Check us on FMCSA</b><span>USDOT 3529949 · MC-1174807</span></span><span class="go">↗</span></a>
+  </div>
 
   <p class="foot">JIDO FREIGHT LLC · 25701 N Lakeland Blvd, Suite 113B, Euclid, OH 44132<br>
   <a href="mailto:management@jidofreight.com">management@jidofreight.com</a> · We never charge applicants a fee.<br>
-  Fuel, maintenance and truck costs are paid by the owner-operator.</p>
+  <a href="/">Full website</a></p>
 </main>
+<script>
+"AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split(" ").forEach(x=>{const o=document.createElement("option");o.textContent=x;document.getElementById("st").appendChild(o)});
+const f=document.getElementById("lf");let sent=false;
+const mark=(id,bad)=>{document.getElementById(id).closest(".f").classList.toggle("bad",bad);return !bad};
+f.addEventListener("submit",e=>{e.preventDefault();if(sent)return;const v=id=>document.getElementById(id).value.trim();
+ const d=v("ph").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");let ok=true;
+ ok=mark("n",!v("n"))&&ok;ok=mark("ph",d.length!==10)&&ok;ok=mark("st",!v("st"))&&ok;ok=mark("cs",!document.getElementById("cs").checked)&&ok;
+ if(!ok)return;sent=true;const id="JIDO-"+Date.now().toString(36).toUpperCase();
+ const body=[`Application ID: ${id}`,`Name: ${v("n")}`,`Phone: ${d}`,`Home state: ${v("st")}`,`Truck: ${v("tr")||"-"}`,`Contact consent: yes`,`Source: jidofreight.com/go`].join("\n");
+ location.href=`mailto:management@jidofreight.com?subject=${encodeURIComponent("Owner-operator application "+id)}&body=${encodeURIComponent(body)}`;
+ f.style.display="none";document.getElementById("ok").style.display="block";});
+</script>
 </body>
 </html>
