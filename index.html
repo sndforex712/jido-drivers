@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JIDO FREIGHT LLC — Owner-Operator Jobs</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23120f0c'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='42' fill='%23c9693a'%3EJ%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Owner-operators: guaranteed $3.50/mile on all miles, keep 90%, home every week. Power only, local and regional runs with JIDO FREIGHT LLC (USDOT 3529949, MC-1174807). Call (513) 653-3844.">
+<meta name="description" content="Owner-operators: keep 88% of every load. Real JIDO settlements: $8,400–$11,300 earned in one week after fuel and weekly costs. OTR nationwide, power only, weekly pay. USDOT 3529949, MC-1174807. Call (513) 653-3844.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JIDO FREIGHT LLC">
-<meta property="og:title" content="Owner-Operators: $3.50/mi on every load, 90% to you">
-<meta property="og:description" content="Power only, local &amp; regional, home every week. Weekly pay. USDOT 3529949 · MC-1174807.">
+<meta property="og:title" content="Owner-Operators: keep 88% — see real JIDO settlements">
+<meta property="og:description" content="Real week: $8,400–$11,300 earned after fuel and weekly costs. OTR nationwide, power only, weekly pay.">
 <meta property="og:url" content="https://jidofreight.com/">
 <meta property="og:image" content="https://jidofreight.com/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -183,6 +183,29 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .sheet-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:.68rem;color:var(--graphite)}
 .barcode{width:110px;height:18px;background:repeating-linear-gradient(90deg,var(--copper) 0 2px,transparent 2px 4px,var(--copper) 4px 5px,transparent 5px 8px,var(--copper) 8px 11px,transparent 11px 13px)}
 
+
+/* real settlements */
+.stmts{background:var(--paper);padding:20px 0 120px}
+.stmts .head{display:grid;gap:14px;margin-bottom:40px;max-width:760px}
+.stmts h2{font-size:clamp(2.8rem,5.6vw,5.2rem);color:var(--ink)}
+.stmts .lead{color:var(--graphite);font-size:1.05rem;max-width:62ch}
+.stmts .lead b{color:var(--ink)}
+.stgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.st{background:var(--card);border-radius:10px;box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(34,31,28,.45),0 0 0 1px rgba(34,31,28,.06);padding:22px 22px 18px;display:grid;gap:12px;min-width:0}
+.st-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1.5px solid var(--charcoal);padding-bottom:12px}
+.st-h b{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1.35rem;color:var(--ink)}
+.st-h span{font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--graphite)}
+.route{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.86rem;padding:7px 0;border-bottom:1px dotted #e4dccf}
+.route .r{font-weight:700;color:var(--ink);min-width:0}
+.route .g{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);text-align:right}
+.route .m{grid-column:1/-1;font-size:.72rem;color:var(--stone)}
+.st .ln{font-size:.88rem}
+.st .earn{background:var(--ink);color:var(--white);border-radius:6px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.st .earn span{font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.st .earn b{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;font-size:1.5rem;color:var(--sun)}
+.st .note{font-size:.76rem;color:var(--graphite);line-height:1.5}
+.stfoot{margin-top:26px;font-size:.82rem;color:var(--graphite);max-width:80ch;line-height:1.6}
+@media (max-width:1020px){.stgrid{grid-template-columns:1fr}}
 /* fit */
 .fit{background:var(--ink2);color:var(--white);padding:110px 0;position:relative;overflow:hidden}
 .fit::before{content:"";position:absolute;right:-10%;top:-30%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(201,105,58,.22),transparent 60%);pointer-events:none}
@@ -328,7 +351,7 @@ footer a{color:#e6ded2}
     <div class="hero-body" id="hb">
       <div class="brandline rv" style="--d:2"><span class="dot"></span>JIDO <span>FREIGHT</span> LLC</div>
       <h1 class="d"><span class="mask" style="--d:0"><span>Your truck.</span></span><span class="mask" style="--d:1"><span class="c">Our</span></span><span class="mask" style="--d:2"><span class="c">authority.</span></span></h1>
-      <p class="sub rv" style="--d:6">Guaranteed $3.50 per mile on all miles, and you keep 90%. Power only, local and regional runs, home every week. You keep your truck and your business. We hold the authority.</p>
+      <p class="sub rv" style="--d:6">Keep 88% of every load. Real JIDO owner-operators earned $8,400–$11,300 in one week after fuel and weekly costs. OTR freight nationwide, weekly settlements. You keep your truck and your business. We hold the authority.</p>
       <div class="ctas rv" style="--d:8">
         <a class="btn btn-solid" href="#apply">Apply now <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn-line" href="tel:+15136533844">Call <svg viewBox="0 0 24 24" fill="none" stroke="#ef9b63" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
@@ -336,9 +359,9 @@ footer a{color:#e6ded2}
     </div>
   </div>
   <aside class="ratecard rv" style="--d:10" aria-label="Rate summary">
-    <div class="cap">Guaranteed · every load</div>
-    <div class="big d"><span class="num" data-count="3.50" data-dec="2" data-pre="$">$3.50</span><small>/ mile</small></div>
-    <div class="row2"><span>You keep 90%</span><b class="num">$3.15 / mile</b></div>
+    <div class="cap">Real week · after fuel &amp; costs</div>
+    <div class="big d"><span class="num" data-count="9772" data-pre="$">$9,772</span><small>one week</small></div>
+    <div class="row2"><span>You keep</span><b class="num">88% of every load</b></div>
   </aside>
   <a class="scrollcue" href="#facts"><i></i>Scroll</a>
   <span class="photo-note">Illustrative photo</span>
@@ -348,10 +371,10 @@ footer a{color:#e6ded2}
 
 <section class="manifest" id="facts" aria-label="Carrier facts">
   <div class="wrap">
-    <div class="m rv" style="--d:0"><div class="cap">Your share</div><div class="v d"><span class="num" data-count="90" data-suf="%">90%</span> of gross</div><small>JIDO keeps 10%</small></div>
-    <div class="m rv" style="--d:1"><div class="cap">Home time</div><div class="v d">Every week</div><small>Local &amp; regional runs</small></div>
-    <div class="m rv" style="--d:2"><div class="cap">Weekly deductions</div><div class="v d"><span class="num" data-count="335" data-pre="$">$335</span></div><small>Insurance $300 · IFTA $35</small></div>
-    <div class="m rv" style="--d:3"><div class="cap">Guaranteed rate</div><div class="v d"><span class="num" data-count="3.50" data-dec="2" data-pre="$">$3.50</span> / mile</div><small>All miles · gross · power only</small></div>
+    <div class="m rv" style="--d:0"><div class="cap">Your share</div><div class="v d"><span class="num" data-count="88" data-suf="%">88%</span> of gross</div><small>JIDO keeps 12%</small></div>
+    <div class="m rv" style="--d:1"><div class="cap">Freight</div><div class="v d">OTR · 48 states</div><small>Power only · no trailer cost</small></div>
+    <div class="m rv" style="--d:2"><div class="cap">Weekly costs</div><div class="v d"><span class="num" data-count="550" data-pre="$">$550</span></div><small>Insurance $400 · ELD $115 · IFTA $35</small></div>
+    <div class="m rv" style="--d:3"><div class="cap">Real week</div><div class="v d">$8.4k–$11.3k</div><small>Earned after fuel &amp; costs</small></div>
   </div>
 </section>
 
@@ -387,34 +410,70 @@ footer a{color:#e6ded2}
         <div class="meta"><div><span class="cap">Carrier</span><b>JIDO FREIGHT LLC</b></div><div><span class="cap">MC</span><b>1174807</b></div></div>
       </div>
       <div class="grp"><div class="grp-h"><span class="lbl">Pay basis</span><span class="cap">Rate</span></div>
-        <div class="ln"><span>Percentage of the load's gross revenue</span><span>% of gross</span></div>
-        <div class="ln"><span>Guaranteed on every load, all miles (loaded + empty)</span><span>$3.50 / mile</span></div></div>
+        <div class="ln"><span>Percentage of each load's gross</span><span>% of gross</span></div></div>
       <div class="grp"><div class="grp-h"><span class="lbl">Your share</span><span class="cap">Percent</span></div>
-        <div class="ln"><span>You keep</span><span>90%</span></div>
-        <div class="ln"><span>JIDO FREIGHT LLC keeps</span><span>10%</span></div>
-        <div class="ln"><span>Your rate after the 10%</span><span>$3.15 / mile</span></div></div>
+        <div class="ln"><span>You keep</span><span>88%</span></div>
+        <div class="ln"><span>JIDO FREIGHT LLC keeps</span><span>12%</span></div></div>
       <div class="grp"><div class="grp-h"><span class="lbl">Deductions</span><span class="cap">Per week</span></div>
-        <div class="ln"><span>Insurance</span><span>$300.00</span></div>
+        <div class="ln"><span>Insurance</span><span>$400.00</span></div>
         <div class="ln"><span>IFTA</span><span>$35.00</span></div>
-        <div class="ln"><span>ELD</span><span>$0.00</span></div>
+        <div class="ln"><span>ELD logbook</span><span>$115.00</span></div>
         <div class="ln"><span>Trailer (power only)</span><span>$0.00</span></div>
-        <div class="tot"><span>Total weekly deductions</span><span>$335.00</span></div></div>
+        <div class="tot"><span>Total weekly costs</span><span>$550.00</span></div>
+        <div class="ln"><span>Fuel: your own cost, on our fuel card</span><span>Deducted</span></div></div>
       <div class="grp"><div class="grp-h"><span class="lbl">Settlement schedule</span><span class="cap">Paid</span></div>
         <div class="ln"><span>Weekly, one week after the work week</span><span>Every week</span></div>
         <div class="ln"><span>Deposit shows in your bank</span><span>Friday</span></div></div>
-      <div class="grp"><div class="grp-h"><span class="lbl">Example week</span><span class="cap">Illustration only</span></div>
-        <div class="calc">
-          <div class="top"><span class="cap">Drag to try your miles</span><b class="num" id="mi">2,500 mi</b></div>
-          <input type="range" id="miles" min="1000" max="3500" step="100" value="2500" aria-label="Example miles per week">
-          <div class="ticks"><span>1,000</span><span>2,000</span><span>3,000</span><span>3,500</span></div>
-        </div>
-        <div class="ln"><span id="lg">If you run 2,500 miles × $3.50</span><span id="vg">$8,750.00</span></div>
-        <div class="ln"><span>Your 90%</span><span id="v9">$7,875.00</span></div>
-        <div class="ln"><span>Weekly deductions</span><span>−$335.00</span></div></div>
-      <div class="final"><span class="cap">Before fuel &amp; truck costs</span><b class="num" id="vf">$7,540.00</b></div>
-      <p class="formula">Example math only. The mileage is an example, not a promise of miles. The $3.50 per mile rate is guaranteed on all miles. As an owner-operator you also pay your own fuel, maintenance and other truck costs.</p>
+      <div class="grp"><div class="grp-h"><span class="lbl">Real week</span><span class="cap">Driver C · Nov 16–22, 2026</span></div>
+        <div class="ln"><span>4 loads · 5,851 mi · load gross</span><span>$15,900.00</span></div>
+        <div class="ln"><span>Your 88%</span><span>$13,992.00</span></div>
+        <div class="ln"><span>Fuel</span><span>−$3,669.97</span></div>
+        <div class="ln"><span>Weekly costs</span><span>−$550.00</span></div></div>
+      <div class="final"><span class="cap">Earned this week</span><b class="num">$9,772.03</b></div>
+      <p class="formula">From a real JIDO settlement statement. Truck payment, maintenance and tires are not included. Pay depends on the loads you run each week. <a href="#settlements" style="color:var(--copper-dk);font-weight:700">See all three real settlements ↓</a></p>
       <div class="sheet-foot"><span class="cap">Freight / People / Progress</span><span class="barcode" aria-hidden="true"></span></div>
     </aside>
+  </div>
+</section>
+
+<!-- REAL SETTLEMENTS -->
+<section class="stmts" id="settlements">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker cap rv">Real owner-operators · real statements</div>
+      <h2 class="d rv" style="--d:1">One real week<br>at JIDO</h2>
+      <p class="lead rv" style="--d:2">Three JIDO owner-operators, week of Nov 16–22, 2026. Every load, every mile, every deduction, taken straight from their settlement statements. <b>Earned after fuel and weekly costs: $8,439, $11,284 and $9,772.</b></p>
+    </div>
+    <div class="stgrid">
+      <article class="st rv">
+        <div class="st-h"><b>Driver A</b><span>Week Nov 16–22, 2026</span></div>
+        <div><div class="route"><span class="r">Joliet, IL → Jackson, GA</span><span class="g">$3,300</span><span class="m">1,051 mi</span></div><div class="route"><span class="r">South Carolina → Ogden, UT</span><span class="g">$5,100</span><span class="m">1,949 mi</span></div><div class="route"><span class="r">West Valley City, UT → Atlanta, GA</span><span class="g">$5,900</span><span class="m">1,857 mi</span></div></div>
+        <div class="ln"><span>3 loads · 4,857 mi · load gross</span><span>$14,300.00</span></div>
+        <div class="ln"><span>Driver's 88%</span><span>$12,584.00</span></div>
+        <div class="ln"><span>Fuel</span><span>−$3,594.59</span></div>
+        <div class="ln"><span>Insurance $400 · ELD $115 · IFTA $35</span><span>−$550.00</span></div>
+        <div class="earn"><span>Earned this week</span><b>$8,439.41</b></div>
+      </article>
+      <article class="st rv">
+        <div class="st-h"><b>Driver B</b><span>Week Nov 16–22, 2026</span></div>
+        <div><div class="route"><span class="r">Savannah, GA → Kent, WA</span><span class="g">$6,400</span><span class="m">2,918 mi</span></div><div class="route"><span class="r">Oregon City, OR → Fort Myers, FL</span><span class="g">$11,000</span><span class="m">3,231 mi</span></div></div>
+        <div class="ln"><span>2 loads · 6,149 mi · load gross</span><span>$17,400.00</span></div>
+        <div class="ln"><span>Driver's 88%</span><span>$15,312.00</span></div>
+        <div class="ln"><span>Fuel</span><span>−$3,478.47</span></div>
+        <div class="ln"><span>Insurance $400 · ELD $115 · IFTA $35</span><span>−$550.00</span></div>
+        <div class="earn"><span>Earned this week</span><b>$11,283.53</b></div><p class="note">Check paid: $7,962.35. Another $3,321.18 was paid to the driver earlier in the week as cash advances.</p>
+      </article>
+      <article class="st rv">
+        <div class="st-h"><b>Driver C</b><span>Week Nov 16–22, 2026</span></div>
+        <div><div class="route"><span class="r">Vancouver, WA → Bridgeton, NJ</span><span class="g">$8,200</span><span class="m">2,918 mi</span></div><div class="route"><span class="r">Bethlehem, PA → Baton Rouge, LA</span><span class="g">$3,500</span><span class="m">1,374 mi</span></div><div class="route"><span class="r">Opelousas, LA → Poteet, TX</span><span class="g">$1,200</span><span class="m">510 mi</span></div><div class="route"><span class="r">Eagle Pass, TX → Fort Collins, CO</span><span class="g">$3,000</span><span class="m">1,049 mi</span></div></div>
+        <div class="ln"><span>4 loads · 5,851 mi · load gross</span><span>$15,900.00</span></div>
+        <div class="ln"><span>Driver's 88%</span><span>$13,992.00</span></div>
+        <div class="ln"><span>Fuel</span><span>−$3,669.97</span></div>
+        <div class="ln"><span>Insurance $400 · ELD $115 · IFTA $35</span><span>−$550.00</span></div>
+        <div class="earn"><span>Earned this week</span><b>$9,772.03</b></div>
+      </article>
+    </div>
+    <p class="stfoot">Figures are copied from actual JIDO settlement statements. Driver names, unit numbers and card details are removed. Truck payment, maintenance and tires are not included. Loads and pay change every week; these weeks are examples, not a promise of future earnings.</p>
   </div>
 </section>
 
@@ -424,7 +483,7 @@ footer a{color:#e6ded2}
     <div><div class="kicker cap rv">Is this a fit?</div><h2 class="d rv" style="--d:1">Straight answers<br>before you apply</h2></div>
     <div class="fit-cols">
       <div class="yes rv" style="--d:1"><h3 class="cap">This is for you if</h3><ul>
-        <li>You hold a valid Class A CDL</li><li>You own your tractor (or are buying it in your own name)</li><li>You want local or regional power-only runs and to be home every week</li><li>You live in any state. We hire nationwide</li><li>No minimum experience required</li><li>No truck age or model limit</li></ul></div>
+        <li>You hold a valid Class A CDL</li><li>You own your tractor (or are buying it in your own name)</li><li>You want steady OTR freight across the country</li><li>You live in any state. We hire nationwide</li><li>No minimum experience required</li><li>No truck age or model limit</li></ul></div>
       <div class="no rv" style="--d:2"><h3 class="cap">This is not</h3><ul>
         <li>A company driver job with a company truck</li><li>A lease-purchase program</li><li>A staffing agency. You contract directly with the carrier, JIDO FREIGHT LLC</li></ul></div>
     </div>
@@ -482,8 +541,8 @@ footer a{color:#e6ded2}
     <div id="faqs">
       <details class="rv"><summary>Is this a company driver job?<i></i></summary><div class="ans"><p>No. This is for owner-operators who own their truck and lease it onto JIDO FREIGHT LLC's authority under a written lease agreement.</p></div></details>
       <details class="rv" style="--d:1"><summary>Do I need my own MC number?<i></i></summary><div class="ans"><p>No. Leased-on trucks run under JIDO FREIGHT LLC's operating authority, MC-1174807.</p></div></details>
-      <details class="rv" style="--d:2"><summary>What kind of freight do you haul?<i></i></summary><div class="ans"><p>Power-only general freight: you pull pre-loaded trailers, so you don't need a trailer and pay nothing for one. Runs are local and regional, and you are home every week. We hire owner-operators from any state.</p></div></details>
-      <details class="rv" style="--d:3"><summary>How much do I keep?<i></i></summary><div class="ans"><p>The rate is guaranteed at $3.50 gross per mile on every load, counting all miles, loaded and empty. Fuel surcharge is included in the $3.50, not paid on top. You keep 90%, which is $3.15 per mile, and JIDO FREIGHT LLC keeps 10%. Weekly deductions are $300 for insurance and $35 for IFTA. There is no ELD charge. You are paid weekly, one week after the work week, and the deposit shows in your bank on Friday. Fuel, maintenance and other truck costs are yours as the owner-operator.</p></div></details>
+      <details class="rv" style="--d:2"><summary>What kind of freight do you haul?<i></i></summary><div class="ans"><p>Power-only general freight on OTR lanes across the country. You don\'t need a trailer and pay nothing for one. We hire owner-operators from any state.</p></div></details>
+      <details class="rv" style="--d:3"><summary>How much do I keep?<i></i></summary><div class="ans"><p>You keep 88% of each load\'s gross, and JIDO FREIGHT LLC keeps 12%. Weekly costs are $400 insurance, $115 ELD logbook and $35 IFTA, $550 in total. Fuel is your own cost: you fuel on our company card and it is deducted on your settlement. You are paid weekly, one week after the work week, and the deposit shows in your bank on Friday. Maintenance and other truck costs are yours as the owner-operator.</p></div></details>
       <details class="rv" style="--d:4"><summary>What are the requirements to apply?<i></i></summary><div class="ans"><p>A valid Class A CDL and your own tractor. There is no minimum experience and no truck age or model limit.</p></div></details>
       <details class="rv" style="--d:5"><summary>How do I know you are a real carrier?<i></i></summary><div class="ans"><p>Look up USDOT 3529949 on the FMCSA SAFER website. It shows our authority status, address and safety record.</p></div></details>
     </div>
@@ -508,7 +567,7 @@ requestAnimationFrame(()=>{document.body.classList.add("go");$$("#top .rv").forE
 /* headlight streaks */
 const st=$("#streaks");if(!RM)for(let i=0;i<14;i++){const e=document.createElement("i");e.style.cssText=`top:${62+Math.random()*30}%;left:${70+Math.random()*30}%;width:${80+Math.random()*180}px;--t:${2+Math.random()*2.5}s;--dl:${Math.random()*3}s`;st.appendChild(e)}
 /* ticker */
-const T=["$3.50 / mile guaranteed","You keep 90%","Home every week","Power only","Local & regional","No trailer cost","Weekly pay · Friday deposit","Hiring nationwide"];
+const T=["You keep 88% of every load","Real settlements shown","OTR · 48 states","Power only","No trailer cost","Weekly pay · Friday deposit","Hiring nationwide","CDL-A + your own truck"];
 $("#tick").innerHTML=[...T,...T].map(t=>`<span>${t}</span>`).join("");
 /* reveal + count-up */
 const fmt=(v,dec,pre="",suf="")=>pre+v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
@@ -531,14 +590,6 @@ function onScroll(){ticking=false;const y=scrollY,h=innerHeight,H=document.docum
 }
 addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 if(RM)words.forEach(w=>w.classList.add("lit"));
-/* calculator — same math as the sheet: miles × $3.50, 90%, minus $335 */
-const mi=$("#miles"),money=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-let shown={g:8750,n:7875,f:7540};
-function calc(){const m=+mi.value,g=m*3.5,n=g*.9,f=n-335;mi.style.setProperty("--fill",((m-1000)/2500*100)+"%");
- $("#mi").textContent=m.toLocaleString("en-US")+" mi";$("#lg").textContent=`If you run ${m.toLocaleString("en-US")} miles × $3.50`;
- const from={...shown},to={g,n,f},t0=performance.now();shown=to;
- const step=t=>{const k=RM?1:Math.min(1,(t-t0)/350),e=1-Math.pow(1-k,3),c=x=>from[x]+(to[x]-from[x])*e;$("#vg").textContent=money(c("g"));$("#v9").textContent=money(c("n"));$("#vf").textContent=money(c("f"));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-mi.addEventListener("input",calc);mi.style.setProperty("--fill","60%");
 /* smooth FAQ */
 $$("#faqs details").forEach(d=>{const a=d.querySelector(".ans");d.querySelector("summary").addEventListener("click",e=>{if(RM)return;e.preventDefault();
  if(d.open){a.style.height=a.scrollHeight+"px";requestAnimationFrame(()=>a.style.height="0px");a.addEventListener("transitionend",()=>{d.open=false;a.style.height=""},{once:true})}
