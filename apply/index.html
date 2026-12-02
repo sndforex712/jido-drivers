@@ -3,74 +3,445 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Owner-Operator Application — JIDO FREIGHT LLC</title>
-<meta name="description" content="Apply to lease your truck onto JIDO FREIGHT LLC. Power only, 88% of every load, weekly pay. Takes 2 minutes. No fee to apply.">
+<meta name="description" content="Owner-operators: keep 90% of every load. Power only, weekly pay, fuel card. Apply in 2 minutes.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JIDO FREIGHT LLC">
-<meta property="og:title" content="Owner-Operator Application — JIDO Freight">
-<meta property="og:description" content="2-minute application. Power only · 88% of every load · weekly pay. No fee to apply.">
+<meta property="og:title" content="JIDO Freight: owner-operators keep 90% of every load">
+<meta property="og:description" content="Power only · paid weekly · fuel card · OTR + regional loops. Apply in 2 minutes.">
 <meta property="og:url" content="https://jidofreight.com/apply/">
 <meta property="og:image" content="https://jidofreight.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23120f0c'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='42' fill='%23c9693a'%3EJ%3C/text%3E%3C/svg%3E">
+<title>JIDO FREIGHT LLC — Owner-Operators</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#120f0c;--copper:#c9693a;--copper2:#a8572d;--paper:#f5f1ea;--card:#fffdf9;--line:#ddd3c5;--muted:#6f6457;--bad:#c0392b}
+/* Two views of one link: #gv = offer page (sunset hero, ink body, copper accents), #av = application form (paper).
+   Same copy and numbers as the previous version; new layout and motion. One committed dark look for #gv, light for #av. */
+:root{--ink:#0f0c0a;--ink2:#171310;--card:#1d1814;--card2:#251f1a;--line:#382f27;--text:#f6efe5;--muted:#b3a696;--copper:#d0703d;--copper2:#a8572d;--clt:#f09a62;--sun:#ffcf7a;--paper:#f5f1ea;--green:#46d68a;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
-.col{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-.top{background:var(--copper);color:#fff}
-.top .col{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:20px;display:grid;gap:14px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.back{color:#fff;text-decoration:none;font-size:.85rem;font-weight:700;opacity:.9}
-.mini-brand{display:flex;align-items:center;gap:8px;font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.08em;font-size:.95rem}
-.mark{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--copper);display:grid;place-items:center;font-size:1rem}
-h1{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:2rem;line-height:1;letter-spacing:.01em}
-.sub{font-size:.9rem;opacity:.92;line-height:1.45}
-form{display:grid;gap:16px;padding-top:20px;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
-fieldset{border:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:14px}
-legend{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1.05rem;letter-spacing:.03em;padding:0 6px;margin-left:-6px;color:var(--copper2)}
-.f{display:grid;gap:6px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label,.lbl{font-size:.82rem;font-weight:800}
-label i,.lbl i{font-style:normal;color:var(--copper)}
-input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:12px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-textarea{min-height:84px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-offset:1px;border-color:var(--copper)}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:.9rem;cursor:pointer}
-.seg input{width:18px;height:18px;accent-color:var(--copper);padding:0}
-.seg label:has(input:checked){border-color:var(--copper);background:#fbefe7}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;font-weight:600;color:var(--muted);line-height:1.45}
-.consent input{width:20px;height:20px;flex:none;accent-color:var(--copper);margin-top:1px}
-.err{display:none;color:var(--bad);font-size:.78rem;font-weight:700}
-.bad .err{display:block}
-.bad input,.bad select{border-color:var(--bad)}
-.submit{border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:17px;border-radius:8px;background:var(--ink)}
-.submit:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
-.fine{font-size:.76rem;color:var(--muted);text-align:center;line-height:1.5}
-.fine a{color:var(--muted)}
-.ok{display:none;padding:28px 0 40px;text-align:center;gap:12px}
-.ok h2{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1.6rem}
-.ok p{color:var(--muted);line-height:1.5}
-.ok a.call{display:inline-block;margin-top:6px;background:var(--copper);color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:8px}
-@media (max-width:380px){.two{grid-template-columns:1fr}}
+body{background:var(--ink);margin:0;font-family:"Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.on-apply{background:var(--paper)}
+.num{font-variant-numeric:tabular-nums}
+.d{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:900;text-transform:uppercase;line-height:.92}
+/*pb*/.x-pb{position:relative;z-index:5;background:#000;color:var(--sun);font:700 12px/1.4 "Manrope",system-ui,sans-serif;text-align:center;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.x-pb a{color:#fff}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ===== OFFER PAGE ===== */
+#gv{color-scheme:dark;color:var(--text);min-height:100vh;position:relative}
+#gv .amb{position:fixed;inset:0;z-index:0;background:url(/img/og.jpg) center/cover;filter:blur(40px) saturate(1.4) brightness(.35);transform:scale(1.2);pointer-events:none}
+#gv .shell{position:relative;z-index:1;max-width:480px;margin:0 auto;background:var(--ink);min-height:100vh;box-shadow:0 0 120px rgba(0,0,0,.6)}
+#gv .col{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+/* hero */
+.hero{position:relative;height:500px;overflow:hidden;isolation:isolate}
+.hero .ph{position:absolute;inset:-8% 0 0;background:url(/img/og.jpg) 62% 50%/cover;transform:scale(1.15);animation:kb 3s var(--ease) forwards;will-change:transform}
+@keyframes kb{to{transform:scale(1.02)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.35) 0%,rgba(15,12,10,0) 30%,rgba(15,12,10,.55) 62%,var(--ink) 100%)}
+.hero .sunglow{position:absolute;left:4%;top:56%;width:340px;height:340px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,200,120,.55),transparent 62%);mix-blend-mode:screen;animation:breathe 5s ease-in-out infinite;z-index:1}
+@keyframes breathe{50%{opacity:.55;transform:translate(-50%,-50%) scale(1.15)}}
+.streak{position:absolute;z-index:1;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,215,150,.95),transparent);mix-blend-mode:screen;opacity:0;animation:streak var(--t) linear var(--dl) infinite}
+@keyframes streak{0%{transform:translateX(0);opacity:0}15%{opacity:1}100%{transform:translateX(-520px);opacity:0}}
+.hero .hin{position:absolute;inset:auto 0 0;z-index:2;display:grid;justify-items:center;text-align:center;gap:10px;padding-bottom:26px}
+.mark{position:relative;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--ink);font-family:"Archivo",sans-serif;font-weight:900;font-size:2.2rem;color:var(--copper)}
+.mark::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,var(--copper),var(--sun),var(--copper2),var(--copper));z-index:-1;animation:spin 6s linear infinite}
+.mark::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:var(--ink);z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.name{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.9rem;letter-spacing:.1em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.tagline{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tagline i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(70,214,138,.7)}70%{box-shadow:0 0 0 10px rgba(70,214,138,0)}100%{box-shadow:0 0 0 0 rgba(70,214,138,0)}}
+.verify{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px 12px;border-radius:999px;text-decoration:none}
+.verify svg{width:14px;height:14px;color:var(--green)}
+/* hero stat + ctas */
+.stat{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;margin-top:-6px;padding:18px;border-radius:18px;background:linear-gradient(135deg,rgba(208,112,61,.22),rgba(208,112,61,.05));border:1px solid rgba(240,154,98,.35);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,220,170,.18) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 4s var(--ease) 1.8s infinite}
+@keyframes sweep{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
+.stat b{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:900;font-size:4.6rem;line-height:.85;background:linear-gradient(100deg,var(--copper),var(--sun) 50%,var(--clt));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.95rem;line-height:1.4;color:var(--text)}
+.stat span small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+.ctas{display:grid;gap:10px;margin-top:14px}
+.big{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;padding:18px 14px;border-radius:14px;transition:transform .2s var(--ease),filter .2s,box-shadow .3s}
+.big:active{transform:scale(.97)}
+.big svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.big:hover svg{transform:translateX(4px)}
+.big.cu{background:linear-gradient(135deg,#de7a43,var(--copper2));color:#fff;box-shadow:0 18px 36px -16px rgba(208,112,61,.85)}
+.big.cu::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.6s var(--ease) 2.4s infinite}
+.big.gl{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.big:focus-visible,.pill:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+/* ticker */
+.tick{margin:22px 0 4px;overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent)}
+.tick div{display:inline-flex;animation:tk 26s linear infinite;padding:11px 0}
+.tick span{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:.95rem;letter-spacing:.06em;color:var(--clt);padding:0 16px;display:inline-flex;gap:16px;align-items:center}
+.tick span::after{content:"✦";color:var(--line);font-size:.7rem}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* body */
+#gv main{display:grid;gap:16px;padding-top:18px;padding-bottom:110px}
+.lead{text-align:center;font-size:1rem;line-height:1.55;color:var(--text)}
+.lead b{color:var(--sun)}
+.h2{display:flex;align-items:center;gap:12px;margin-top:14px;font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1.25rem;letter-spacing:.02em}
+.h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.h2 em{font-style:normal;color:var(--clt)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;display:grid;gap:10px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;font-size:.84rem;font-weight:800;line-height:1.3;min-height:92px;transition:transform .35s var(--ease),border-color .3s,background .3s}
+.tile:hover{transform:translateY(-3px);border-color:rgba(240,154,98,.5);background:var(--card2)}
+.tile .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(208,112,61,.16);color:var(--clt)}
+.tile .ic svg{width:19px;height:19px}
+.tile.wide{grid-column:1/-1;grid-template-columns:34px 1fr;align-items:center;min-height:0}
+.tile.hot{background:linear-gradient(135deg,var(--copper),var(--copper2));border-color:transparent;color:#fff}
+.tile.hot .ic{background:rgba(0,0,0,.2);color:#fff}
+/* expandable blocks */
+details.blk{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .3s}
+details.blk[open]{border-color:rgba(240,154,98,.55)}
+details.blk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 14px;font-weight:800;font-size:.95rem;letter-spacing:.05em;text-transform:uppercase}
+details.blk>summary::-webkit-details-marker{display:none}
+details.blk>summary .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(208,112,61,.16);color:var(--clt)}
+details.blk>summary .ic svg{width:21px;height:21px}
+details.blk>summary small{display:block;font-size:.76rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:2px}
+details.blk>summary .go{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);transition:transform .35s var(--ease),background .3s,color .3s}
+details.blk[open]>summary .go{transform:rotate(90deg);background:var(--copper);color:#fff;border-color:var(--copper)}
+.body{overflow:hidden;transition:height .45s var(--ease)}
+.body>.pad{padding:2px 14px 16px;display:grid;gap:12px;font-size:.9rem}
+/* statements carousel */
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:90%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}
+.car::-webkit-scrollbar{display:none}
+.dots{display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:6px;background:var(--line);transition:width .3s var(--ease),background .3s}
+.dots i.on{width:20px;background:var(--copper)}
+.mini{scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:7px;background:var(--card2);align-content:start}
+.mini h4{display:flex;justify-content:space-between;align-items:baseline;font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1.1rem;letter-spacing:.02em}
+.mini h4 small{font-family:"Manrope";font-stretch:100%;font-weight:700;font-size:.7rem;letter-spacing:.08em;color:var(--muted)}
+.earn{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:12px;border-radius:12px;background:var(--ink)}
+.earn span{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.earn b{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:900;font-size:2rem;color:var(--sun)}
+.flow{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;background:var(--line)}
+.flow i{display:block;height:100%;width:0;transition:width 1.1s var(--ease)}
+.flowleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.7rem;color:var(--muted)}
+.flowleg b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.rt{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:.84rem;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rt:last-of-type{border-bottom:0}
+.rt em{font-style:normal;grid-column:1/-1;font-size:.72rem;color:var(--muted)}
+.rt b{font-variant-numeric:tabular-nums}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums;font-size:.88rem}
+.kv span:first-child{color:var(--muted)}
+.kv b{font-weight:800}
+.kv b.neg{color:#ff8a7a}
+.tot{display:flex;justify-content:space-between;gap:12px;background:var(--ink);border-radius:12px;padding:12px 14px;align-items:center}
+.tot span{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tot b{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;font-size:1.45rem;color:var(--sun)}
+.note{font-size:.76rem;color:var(--muted);line-height:1.5}
+/* lanes */
+.lane{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card2);display:grid;gap:8px}
+.lane .lh{display:flex;align-items:center;gap:10px}
+.lane .lh h4{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1.1rem}
+.route{height:34px;width:100%}
+.route path{stroke-dasharray:4 6;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.route .truck{offset-path:path("M14 22 C 90 4, 190 30, 266 12");animation:drive 4s var(--ease) infinite alternate}
+@keyframes drive{from{offset-distance:0%}to{offset-distance:100%}}
+/* pay */
+.pay{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.donut circle.v{transition:stroke-dasharray 1.3s var(--ease)}
+.why{list-style:none;display:grid;gap:10px;font-size:.93rem}
+.why li{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.why li svg{flex:none;width:20px;height:20px;color:var(--green);margin-top:1px}
+.contacts{text-align:center;display:grid;gap:12px;justify-items:center;padding:22px 14px;border-radius:18px;background:radial-gradient(120% 120% at 50% 0%,rgba(208,112,61,.22),transparent 60%),var(--card);border:1px solid var(--line)}
+.contacts p{font-size:.88rem;color:var(--muted)}
+.phone{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:900;font-size:2.3rem;color:#fff;text-decoration:none;line-height:1}
+.pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.pill{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--text);background:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 4px;font-size:.76rem;font-weight:800;transition:transform .25s var(--ease),border-color .3s}
+.pill:hover{transform:translateY(-3px);border-color:var(--copper)}
+.pill svg{width:22px;height:22px;color:var(--clt)}
+.foot{text-align:center;font-size:.74rem;color:var(--muted);line-height:1.6;margin-top:6px}
+.foot a{color:var(--muted)}
+.sticky{position:fixed;left:50%;bottom:0;z-index:20;width:min(480px,100%);transform:translate(-50%,120%);transition:transform .45s var(--ease);display:grid;grid-template-columns:auto 1fr;gap:10px;padding:12px max(14px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));background:rgba(15,12,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.sticky.on{transform:translate(-50%,0)}
+.sticky .big{padding:14px 16px;font-size:.82rem}
+
+/* ===== APPLICATION ===== */
+#av{--ink:#120f0c;--copper:#c9693a;--copper2:#a8572d;--paper:#f5f1ea;--card:#fffdf9;--line:#ddd3c5;--muted:#6f6457;--bad:#c0392b;color-scheme:light;background:var(--paper);color:var(--ink);min-height:100vh}
+#av .col{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+#av .top{position:relative;color:#fff;overflow:hidden;isolation:isolate}
+#av .top::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/og.jpg) 60% 55%/cover}
+#av .top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(201,105,58,.94),rgba(120,50,20,.88))}
+#av .top .col{padding-top:16px;padding-bottom:22px;display:grid;gap:14px}
+#av .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#av .back{color:#fff;text-decoration:none;font-size:.85rem;font-weight:800;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.18)}
+#av .mini-brand{display:flex;align-items:center;gap:8px;font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.08em;font-size:.95rem}
+#av .mk{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--copper);display:grid;place-items:center;font-size:1rem}
+#av h1{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:2.2rem;line-height:.95;letter-spacing:.01em}
+#av .sub{font-size:.9rem;opacity:.94;line-height:1.45}
+#av .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#av .steps i{height:5px;border-radius:5px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+#av .steps i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--s,0));transform-origin:left;transition:transform .5s var(--ease)}
+#av .stepl{display:flex;justify-content:space-between;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+#av form{display:grid;gap:16px;padding-top:20px;padding-bottom:32px}
+#av fieldset{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 16px;display:grid;gap:14px;transition:border-color .3s,box-shadow .3s}
+#av fieldset:focus-within{border-color:var(--copper);box-shadow:0 16px 36px -22px rgba(201,105,58,.6)}
+#av fieldset.done legend::after{content:" ✓";color:#1f9d5a}
+#av legend{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1.1rem;letter-spacing:.03em;padding:0 6px;margin-left:-6px;color:var(--copper2)}
+#av .f{display:grid;gap:6px}
+#av .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#av label,#av .lbl{font-size:.82rem;font-weight:800}
+#av label i,#av .lbl i{font-style:normal;color:var(--copper)}
+#av input,#av select,#av textarea{width:100%;font:inherit;font-size:1rem;padding:13px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+#av textarea{min-height:84px;resize:vertical}
+#av input:focus,#av select:focus,#av textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 4px rgba(201,105,58,.16)}
+#av .seg{display:flex;flex-wrap:wrap;gap:8px}
+#av .seg label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .2s}
+#av .seg input{width:18px;height:18px;accent-color:var(--copper);padding:0}
+#av .seg label:has(input:checked){border-color:var(--copper);background:#fbefe7;transform:translateY(-1px)}
+#av .consent{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;font-weight:600;color:var(--muted);line-height:1.45}
+#av .consent input{width:20px;height:20px;flex:none;accent-color:var(--copper);margin-top:1px}
+#av .err{display:none;color:var(--bad);font-size:.78rem;font-weight:700}
+#av .bad .err{display:block}
+#av .bad input,#av .bad select,#av .bad .seg label{border-color:var(--bad)}
+#av .bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#av .submit{position:relative;overflow:hidden;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;padding:18px;border-radius:14px;background:linear-gradient(135deg,#d9743f,var(--copper2));box-shadow:0 18px 34px -16px rgba(201,105,58,.8)}
+#av .submit::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 3.6s var(--ease) 1s infinite}
+#av .submit:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#av .fine{font-size:.76rem;color:var(--muted);text-align:center;line-height:1.5}
+#av .fine a{color:var(--muted)}
+#av .ok{display:none;padding:34px 0 40px;text-align:center;gap:12px;justify-items:center}
+#av .ok .badge{width:74px;height:74px;border-radius:50%;background:#e3f5ec;display:grid;place-items:center;animation:pop .6s var(--ease)}
+#av .ok .badge svg{width:36px;height:36px;color:#1f9d5a}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+#av .ok h2{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1.7rem}
+#av .ok p{color:var(--muted);line-height:1.5}
+#av .ok a.call{display:inline-block;margin-top:6px;background:var(--copper);color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:12px}
+@media (max-width:380px){#av .two{grid-template-columns:1fr}.pills{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* ---- v3 depth layer ---- */
+#gv .shell::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{height:560px}
+.hl{font-family:"Archivo",sans-serif;font-stretch:68%;font-weight:900;text-transform:uppercase;line-height:.86;font-size:3.4rem;letter-spacing:-.01em;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.hl em{font-style:normal;background:linear-gradient(100deg,var(--copper),var(--sun) 50%,var(--clt));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tilt{transform-style:preserve-3d;transition:transform .25s var(--ease),box-shadow .3s;will-change:transform}
+.tilt:hover{box-shadow:0 30px 50px -28px rgba(0,0,0,.9),0 0 0 1px rgba(240,154,98,.25)}
+.tilt .lift{transform:translateZ(26px)}
+.snav{position:sticky;top:0;z-index:15;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px max(14px,env(safe-area-inset-left)) 10px;background:rgba(15,12,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.snav::-webkit-scrollbar{display:none}
+.snav a{flex:none;text-decoration:none;color:var(--muted);font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px;border:1px solid var(--line);transition:all .25s}
+.snav a.on{background:var(--copper);border-color:var(--copper);color:#fff}
+[id^="s-"]{scroll-margin-top:62px}
+.calc{position:relative;padding:18px 16px;border-radius:18px;background:linear-gradient(160deg,#2a1e15,#171310 60%);border:1px solid rgba(240,154,98,.35);display:grid;gap:14px;overflow:hidden}
+.calc::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,207,122,.25),transparent 65%)}
+.sl{display:grid;gap:6px}
+.sl .top{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sl .top b{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;font-size:1.35rem;color:var(--text);letter-spacing:0}
+.sl input{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--copper) var(--f,50%),#3a3028 var(--f,50%));outline:none}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--copper);box-shadow:0 6px 16px rgba(208,112,61,.6);cursor:grab}
+.sl input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--copper)}
+.res{display:grid;gap:2px}
+.res .kv{border-bottom-color:#3a3028}
+.big-earn{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:14px;background:var(--ink);border:1px solid rgba(255,207,122,.25)}
+.big-earn span{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.big-earn b{font-family:"Archivo",sans-serif;font-stretch:70%;font-weight:900;font-size:2.4rem;color:var(--sun);line-height:1}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{font:inherit;font-size:.72rem;font-weight:800;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer}
+.presets button:hover{border-color:var(--copper)}
+.tl{list-style:none;display:grid;gap:0;position:relative;padding-left:4px}
+.tl::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:23px;top:24px;width:2px;height:calc(var(--p,0)*(100% - 48px));background:linear-gradient(var(--copper),var(--sun))}
+.tl li{position:relative;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:12px 0}
+.tl .n{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:900;background:var(--card);border:2px solid var(--line);color:var(--muted);transition:all .4s var(--ease)}
+.tl li.on .n{background:var(--copper);border-color:var(--copper);color:#fff;box-shadow:0 0 0 6px rgba(208,112,61,.18)}
+.tl b{display:block;font-size:.95rem;margin-top:2px}
+.tl span{font-size:.84rem;color:var(--muted);line-height:1.45}
+.faq{display:grid;gap:8px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px;font-weight:800;font-size:.9rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--copper);position:relative;transition:transform .3s var(--ease),background .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;background:var(--clt);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--copper)}
+.faq details[open] summary i::before,.faq details[open] summary i::after{background:#fff}
+.faq details p{padding:0 14px 14px;font-size:.88rem;color:var(--muted);line-height:1.55}
+@media (prefers-reduced-motion:reduce){.tilt{transform:none!important}}
+.zero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;margin-top:10px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(70,214,138,.16),rgba(70,214,138,.03));border:1px solid rgba(70,214,138,.45);position:relative;overflow:hidden}
+.zero b{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:900;font-size:4.2rem;line-height:.85;color:var(--green);text-shadow:0 0 30px rgba(70,214,138,.35)}
+.zero span{font-size:.95rem;line-height:1.35;color:var(--text)}
+.zero strong{display:block;font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:1.5rem;letter-spacing:.01em;color:#fff;margin-top:2px}
+.zero small{display:block;color:var(--muted);font-size:.76rem;margin-top:4px}
+.zero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(160,255,200,.14) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 4s var(--ease) 2.6s infinite}
+.tile.plate{background:linear-gradient(135deg,rgba(70,214,138,.2),rgba(70,214,138,.05));border-color:rgba(70,214,138,.5)}.tile.plate .ic{background:rgba(70,214,138,.2);color:var(--green)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.duo .tile{min-height:0;font-weight:600;font-size:.8rem;color:var(--text);line-height:1.35}
+.duo .tile .dk{display:block;font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;font-size:1.25rem;text-transform:uppercase;letter-spacing:.01em;margin-bottom:2px}
+.duo .plate .dk{color:var(--green)}
+.duo .tile:not(.plate) .dk{color:var(--clt)}
+@media (max-width:520px){.hero{height:460px}}
+
+.free{display:inline-block;font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:900;letter-spacing:.08em;color:#062b17;background:var(--green);padding:3px 10px;border-radius:999px;box-shadow:0 0 0 0 rgba(70,214,138,.6),0 0 18px rgba(70,214,138,.55);animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(70,214,138,0),0 0 28px rgba(70,214,138,.85)}}
+.disc{color:var(--sun);font-weight:900;text-shadow:0 0 16px rgba(255,207,122,.45)}
+.fuelcard{display:grid;gap:12px;margin-top:10px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(255,207,122,.16),rgba(208,112,61,.06));border:1px solid rgba(255,207,122,.45)}
+.fuelcard .cap{font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.fuelcard b.d{display:block;font-size:2.1rem;color:var(--sun);margin:4px 0 2px}
+.fuelcard small{font-size:.84rem;color:var(--text)}
+.free3{display:flex;flex-wrap:wrap;gap:8px 14px;padding-top:12px;border-top:1px solid rgba(255,207,122,.2);font-weight:800;font-size:.85rem}
+.free3 span{display:inline-flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
+<div id="gv">
+<div class="amb" aria-hidden="true"></div>
+<div class="shell">
+<header class="hero">
+  <div class="ph" id="hph"></div>
+  <div class="sunglow"></div>
+  <div id="streaks"></div>
+  <div class="hin col">
+    <div class="mark rv" style="--d:1" aria-hidden="true">J</div>
+    <div class="name rv" style="--d:2">JIDO FREIGHT</div>
+    <div class="hl rv" style="--d:3">Keep <em>90%</em><br>of every load</div>
+    <div class="tagline rv" style="--d:3"><i></i>Hiring owner-operators</div>
+    <a class="verify rv" style="--d:4" href="https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&amp;query_type=queryCarrierSnapshot&amp;query_param=USDOT&amp;query_string=3529949" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>USDOT 3529949 · MC-1174807</a>
+  </div>
+</header>
+
+<div class="col">
+  <div class="stat rv tilt" style="--d:5"><b class="num" data-count="90" data-suf="%">90%</b><span>of every load is yours.<small>Power only · free plates · paid one week after the work week, Friday deposit</small></span></div>
+  <div class="duo">
+    <div class="tilt tile plate rv" style="--d:6"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h2M6 14h4M12 10h6M14 14h4"/></svg></span><span><b class="dk">Free plates</b>No cost to you for plates</span></div>
+    <div class="tilt tile rv" style="--d:7"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b class="dk">Paid weekly</b>1 week after the work week · Friday deposit</span></div>
+  </div>
+  <div class="fuelcard rv" style="--d:8"><div><span class="cap">Fuel card</span><b class="d">10–15% off fuel</b><small>Put in $3,000 of fuel → save $300–$450</small></div><div class="free3"><span>ELD <b class="free">FREE</b></span><span>IFTA <b class="free">FREE</b></span><span>Plates <b class="free">FREE</b></span></div></div>
+  <div class="zero rv" style="--d:6"><b class="num">0%</b><span>Not happy with our service?<strong>JIDO takes 0%.</strong><small>Ask your recruiter how this works in your lease.</small></span></div>
+  <div class="ctas">
+    <a class="big cu rv" style="--d:6" href="#apply">Fill the form <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    <a class="big gl rv" style="--d:7" href="#contacts">Contact us</a>
+  </div>
+</div>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+<nav class="snav" id="snav" aria-label="Sections"><a href="#s-adv">Advantages</a><a href="#s-proof">Real pay</a><a href="#s-calc">Your math</a><a href="#s-how">How it works</a><a href="#s-faq">FAQ</a><a href="#contacts">Contacts</a></nav>
+
+<main>
+  <div class="col" style="display:grid;gap:16px">
+    <p class="lead rv">We are a motor carrier hiring owner-operators to lease on to our authority. Power only: <b>you keep 90% of every load.</b></p>
+
+    <h2 class="h2 rv" id="s-adv">Advantages <em>of working with us</em></h2>
+    <div class="grid">
+      <div class="tilt tile hot wide rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span>90% of every load</div>
+      <div class="tilt tile rv" style="--d:2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11h20M6 15h4"/></svg></span><span>Fuel card<b class="disc" style="display:block;margin-top:4px">10–15% off fuel</b></span></div>
+      <div class="tilt tile rv" style="--d:3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16V8h10v8M13 11h4l3 3v2h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>Power only · no trailer cost</div>
+      <div class="tilt tile rv" style="--d:4"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span>OTR + regional loops</div>
+      <div class="tilt tile rv" style="--d:5"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Hiring from any state</div>
+      <div class="tilt tile rv" style="--d:6"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4 10-10"/></svg></span>No minimum experience</div>
+      <div class="tilt tile rv" style="--d:7"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg></span>No fee to apply</div>
+      <div class="tilt tile wide rv" style="--d:8"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Lease and a sample settlement in writing before you sign</div>
+    </div>
+
+    <h2 class="h2 rv" id="s-proof">See it <em>for yourself</em></h2>
+    <details class="blk rv" open>
+      <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><span>Statement of drivers<small>3 real weeks of loads, shown at today's terms</small></span><span class="go">›</span></summary>
+      <div class="body"><div class="pad">
+        <div class="car" id="car"></div>
+        <div class="dots" id="dots"></div>
+        <div class="flowleg"><span><b style="background:var(--sun)"></b>Earned</span><span><b style="background:#e0605a"></b>Fuel</span><span><b style="background:#8a7d6e"></b>Weekly costs</span><span><b style="background:#4a3f35"></b>JIDO 10%</span></div>
+        <p class="note">Real loads, miles and fuel from JIDO settlement statements, recalculated at the 90% split and today's $400 weekly cost; names, unit numbers and card details removed. Truck payment, maintenance and tires not included. Every week is different; not a promise of future pay.</p>
+      </div></div>
+    </details>
+    <details class="blk rv" style="--d:1">
+      <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><span>Our dedicated lines<small>CA–AZ · Florida · Georgia loops</small></span><span class="go">›</span></summary>
+      <div class="body"><div class="pad" id="lanes"></div></div>
+    </details>
+    <details class="blk rv" style="--d:2">
+      <summary><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span><span>How your pay is built<small>90%, weekly costs, fuel, payday</small></span><span class="go">›</span></summary>
+      <div class="body"><div class="pad">
+        <div class="pay">
+          <svg class="donut" viewBox="0 0 120 120" width="120" height="120" aria-label="You keep 90%, JIDO keeps 10%"><circle cx="60" cy="60" r="48" fill="none" stroke="#4a3f35" stroke-width="16"/><circle class="v" cx="60" cy="60" r="48" fill="none" stroke="url(#dg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 302" transform="rotate(-90 60 60)" data-to="271.4"/><defs><linearGradient id="dg"><stop offset="0" stop-color="#d0703d"/><stop offset="1" stop-color="#ffcf7a"/></linearGradient></defs><text x="60" y="58" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="#f6efe5">90%</text><text x="60" y="76" text-anchor="middle" font-size="10" fill="#b3a696">yours</text></svg>
+          <div><div class="kv"><span>You keep of every load</span><b>90%</b></div><div class="kv"><span>JIDO keeps</span><b>10%</b></div><div class="kv"><span>Paid</span><b>Weekly · 1 week after</b></div></div>
+        </div>
+        <div><div class="kv"><span>Insurance / week</span><b>$400</b></div>
+        <div class="kv"><span>ELD logbook</span><b class="free">FREE</b></div>
+        <div class="kv"><span>IFTA</span><b class="free">FREE</b></div>
+        <div class="kv"><span>Trailer</span><b>$0 · power only</b></div>
+        <div class="kv"><span>Fuel card</span><b class="disc">10–15% off fuel</b></div>
+        <div class="kv"><span>Plates</span><b class="free">FREE</b></div>
+        <div class="kv"><span>Paid</span><b>Weekly, one week after the work week · Friday deposit</b></div></div>
+      </div></div>
+    </details>
+
+    <h2 class="h2 rv" id="s-calc">Do <em>your own math</em></h2>
+    <div class="calc rv tilt">
+      <div class="presets lift"><span class="note" style="align-self:center">Start from a real week:</span><button type="button" data-g="14300" data-f="3594.59">Driver A</button><button type="button" data-g="17400" data-f="3478.47">Driver B</button><button type="button" data-g="15900" data-f="3669.97">Driver C</button></div>
+      <div class="sl"><div class="top"><span>Load gross this week</span><b class="num" id="cg">$14,300</b></div><input type="range" id="rg" min="3000" max="20000" step="100" value="14300" aria-label="Load gross this week"></div>
+      <div class="sl"><div class="top"><span>Fuel this week</span><b class="num" id="cf">$3,595</b></div><input type="range" id="rf" min="500" max="6000" step="any" value="3594.59" aria-label="Fuel this week"></div>
+      <div class="res"><div class="kv"><span>Your 90%</span><b class="num" id="c88">$12,870.00</b></div><div class="kv"><span>Fuel</span><b class="neg num" id="cfu">−$3,594.59</b></div><div class="kv"><span>Weekly costs (insurance $400 · ELD and IFTA free)</span><b class="neg">−$400.00</b></div></div>
+      <div class="big-earn lift"><span>You earn this week</span><b class="num" id="cer">$8,875.41</b></div>
+      <p class="note">Estimate only, using the 90% split and $400 weekly insurance above (ELD and IFTA are free). Fuel card discount not included. Truck payment, maintenance and tires not included. Not a promise of future pay.</p>
+    </div>
+
+    <h2 class="h2 rv" id="s-how">How it <em>works</em></h2>
+    <ol class="tl" id="tl">
+      <li class="rv"><span class="n">1</span><div><b>Fill the form</b><span>Takes about 2 minutes. No fee to apply.</span></div></li>
+      <li class="rv" style="--d:1"><span class="n">2</span><div><b>A recruiter calls you back</b><span>Ask anything. Call or text (513) 653-3844 any time.</span></div></li>
+      <li class="rv" style="--d:2"><span class="n">3</span><div><b>Lease and sample settlement in writing</b><span>You see the full lease and a sample settlement before you sign.</span></div></li>
+      <li class="rv" style="--d:3"><span class="n">4</span><div><b>Lease on and run</b><span>Power only under MC-1174807. Plates are free. Paid weekly, one week after the work week, with a Friday deposit.</span></div></li>
+    </ol>
+
+    <h2 class="h2 rv">Why owner-operators <em>choose us</em></h2>
+    <ul class="why">
+      <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Our own authority: USDOT&nbsp;3529949 · MC&#8209;1174807</li>
+      <li class="rv" style="--d:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-10"/></svg>You see the full lease and a sample settlement first</li>
+      <li class="rv" style="--d:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-10"/></svg>Only $400 a week in costs (insurance). ELD, IFTA and plates are free</li>
+      <li class="rv" style="--d:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l4 4 10-10"/></svg>Class A CDL and your own truck is all you need</li>
+    </ul>
+
+    <a class="big cu rv" href="#apply" style="margin-top:6px">Fill the form <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+
+    <h2 class="h2 rv" id="s-faq">Questions <em>drivers ask</em></h2>
+    <div class="faq">
+      <details class="rv"><summary>Do I need my own trailer?<i></i></summary><p>No. It is power only, so the trailer costs you $0.</p></details>
+      <details class="rv" style="--d:1"><summary>How much do I keep?<i></i></summary><p>90% of every load. JIDO keeps 10%. The only weekly cost is insurance, $400. ELD, IFTA and plates are free. Fuel is yours, and our fuel card gives you 10–15% off: about $300–$450 back on $3,000 of fuel.</p></details>
+      <details class="rv" style="--d:2"><summary>When do I get paid?<i></i></summary><p>Weekly. Each week is paid one week after the work week, and the deposit lands on Friday.</p></details>
+      <details class="rv" style="--d:2"><summary>Do I pay for plates, ELD or IFTA?<i></i></summary><p>No. Plates, ELD and IFTA are all free with JIDO. Your only weekly cost is insurance, $400.</p></details>
+      <details class="rv" style="--d:3"><summary>What do I need to apply?<i></i></summary><p>A Class A CDL and your own truck. There is no minimum experience and no fee to apply, and we hire from any state.</p></details>
+      <details class="rv" style="--d:4"><summary>What kind of runs?<i></i></summary><p>OTR and regional loops, including our dedicated lines: CA ⇄ Phoenix, Tampa Bay ⇄ South Florida and Atlanta ⇄ Savannah.</p></details>
+      <details class="rv" style="--d:5"><summary>Is JIDO a real carrier?<i></i></summary><p>Yes. We run under our own authority, USDOT 3529949 · MC-1174807. You can check it on the FMCSA website.</p></details>
+    </div>
+
+    <h2 class="h2 rv" id="contacts">Contacts</h2>
+    <section class="contacts rv">
+      <p>Call or text us</p>
+      <a class="phone" href="tel:+15136533844">+1 (513) 653-3844</a>
+      <div class="pills">
+        <a class="pill" href="tel:+15136533844"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+        <a class="pill" href="sms:+15136533844?&amp;body=Hi%20JIDO%2C%20I%27m%20an%20owner-operator%20and%20interested%20in%20your%20lease."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>Text</a>
+        <a class="pill" href="mailto:management@jidofreight.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+        <a class="pill" href="https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&amp;query_type=queryCarrierSnapshot&amp;query_param=USDOT&amp;query_string=3529949" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>FMCSA</a>
+      </div>
+    </section>
+
+    <p class="foot">JIDO FREIGHT LLC · 25701 N Lakeland Blvd, Suite 113B, Euclid, OH 44132<br>Settlement loads and lane rates are real past examples, shown at the 90% split; not a promise of future pay.<br><a href="/full/">Full website</a></p>
+  </div>
+</main>
+</div>
+<div class="sticky" id="sticky"><a class="big gl" href="tel:+15136533844" aria-label="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a><a class="big cu" href="#apply">Fill the form <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+</div>
+
+<div id="av" hidden>
 <header class="top">
   <div class="col">
-    <div class="bar"><a class="back" href="/go/">‹ Back</a><span class="mini-brand"><span class="mark" aria-hidden="true">J</span>JIDO FREIGHT</span></div>
+    <div class="bar"><a class="back" href="/">‹ Back</a><span class="mini-brand"><span class="mk" aria-hidden="true">J</span>JIDO FREIGHT</span></div>
     <h1>Owner-operator application</h1>
     <p class="sub">Takes about 2 minutes. No fee to apply. A recruiter calls you back, and you get the lease and a sample settlement in writing before you decide.</p>
+    <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+    <div class="stepl"><span>You</span><span>License</span><span>Truck</span><span>Wants</span></div>
   </div>
 </header>
 
 <main class="col">
   <form id="af" novalidate>
-    <fieldset>
+    <fieldset data-step="0">
       <legend>About you</legend>
       <div class="f"><label for="n">Full name <i>*</i></label><input id="n" autocomplete="name" required><div class="err">Enter your name.</div></div>
       <div class="two">
@@ -82,16 +453,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-
         <div class="f"><label for="ct">Home city</label><input id="ct" autocomplete="address-level2"></div>
       </div>
     </fieldset>
-
-    <fieldset>
+    <fieldset data-step="1">
       <legend>License</legend>
       <div class="f" id="cdlf"><span class="lbl">Class A CDL? <i>*</i></span>
         <div class="seg"><label><input type="radio" name="cdl" value="Yes">Yes</label><label><input type="radio" name="cdl" value="No">No</label></div>
         <div class="err">Choose one.</div></div>
       <div class="f"><label for="xp">CDL-A experience</label><select id="xp"><option value="">Select…</option><option>Less than 1 year</option><option>1–2 years</option><option>3–5 years</option><option>More than 5 years</option></select></div>
     </fieldset>
-
-    <fieldset>
+    <fieldset data-step="2">
       <legend>Your truck</legend>
       <div class="two">
         <div class="f"><label for="ty">Year</label><input id="ty" inputmode="numeric" placeholder="2021"></div>
@@ -103,35 +472,93 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-
       <div class="f"><span class="lbl">Leased on to a carrier now?</span>
         <div class="seg"><label><input type="radio" name="cur" value="No">No</label><label><input type="radio" name="cur" value="Yes">Yes</label><label><input type="radio" name="cur" value="Own authority">My own MC</label></div></div>
     </fieldset>
-
-    <fieldset>
+    <fieldset data-step="3">
       <legend>What you want</legend>
       <div class="f"><span class="lbl">Runs</span>
         <div class="seg"><label><input type="radio" name="run" value="OTR">OTR</label><label><input type="radio" name="run" value="Regional loops">Regional loops</label><label><input type="radio" name="run" value="Either">Either</label></div></div>
       <div class="f"><label for="sd">When can you start?</label><select id="sd"><option value="">Select…</option><option>Right away</option><option>In 1–2 weeks</option><option>In a month or more</option></select></div>
       <div class="f"><label for="nt">Anything we should know?</label><textarea id="nt" placeholder="Best time to call, questions…"></textarea></div>
     </fieldset>
-
     <div class="f" id="csf"><label class="consent"><input type="checkbox" id="cs"><span>JIDO FREIGHT LLC may call, text or email me about owner-operator work at the number and email above. Message and data rates may apply. I can reply STOP anytime. Applying is free and does not guarantee a lease.</span></label><div class="err">Please allow us to contact you.</div></div>
-
     <button class="submit" type="submit">Send application</button>
     <p class="fine">Questions? Call or text <a href="tel:+15136533844">(513) 653-3844</a><br>JIDO FREIGHT LLC · USDOT 3529949 · MC-1174807 · Euclid, OH</p>
   </form>
-
   <section class="ok" id="ok" aria-live="polite">
+    <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l4 4 10-10"/></svg></div>
     <h2>Almost done</h2>
     <p>Your email app opened with your application filled in. <b>Press Send there</b> so it reaches us.<br>Prefer a call? We are here:</p>
     <a class="call" href="tel:+15136533844">Call (513) 653-3844</a>
-    <p style="margin-top:14px"><a href="/go/" style="color:var(--muted)">Back to JIDO</a></p>
+    <p style="margin-top:14px"><a href="/" style="color:var(--muted)">Back to JIDO</a></p>
   </section>
 </main>
+</div>
 
 <script>
-const $=id=>document.getElementById(id);
+/* Data copied unchanged from the previous version of this page. */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id),Q=s=>[...document.querySelectorAll(s)];
+const money=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const ST=[
+ {n:"Driver A",w:"Nov 16–22, 2026",loads:[["Joliet, IL → Jackson, GA",3300,"1,051 mi"],["South Carolina → Ogden, UT",5100,"1,949 mi"],["West Valley City, UT → Atlanta, GA",5900,"1,857 mi"]],gross:14300,share:12870,fuel:3594.59,cost:400,earned:8875.41},
+ {n:"Driver B",w:"Nov 16–22, 2026",loads:[["Savannah, GA → Kent, WA",6400,"2,918 mi"],["Oregon City, OR → Fort Myers, FL",11000,"3,231 mi"]],gross:17400,share:15660,fuel:3478.47,cost:400,earned:11781.53},
+ {n:"Driver C",w:"Nov 16–22, 2026",loads:[["Vancouver, WA → Bridgeton, NJ",8200,"2,918 mi"],["Bethlehem, PA → Baton Rouge, LA",3500,"1,374 mi"],["Opelousas, LA → Poteet, TX",1200,"510 mi"],["Eagle Pass, TX → Fort Collins, CO",3000,"1,049 mi"]],gross:15900,share:14310,fuel:3669.97,cost:400,earned:10240.03}];
+$("car").innerHTML=ST.map(s=>{const p=x=>(x/s.gross*100).toFixed(2)+"%";return `<article class="mini"><h4>${s.n}<small>${s.w}</small></h4>
+ <div class="earn"><span>At today's terms</span><b class="num" data-count="${s.earned}" data-dec="2" data-pre="$">${money(s.earned)}</b></div>
+ <div class="flow" aria-hidden="true"><i data-w="${p(s.earned)}" style="background:var(--sun)"></i><i data-w="${p(s.fuel)}" style="background:#e0605a"></i><i data-w="${p(s.cost)}" style="background:#8a7d6e"></i><i data-w="${p(s.gross-s.share)}" style="background:#4a3f35"></i></div>
+ ${s.loads.map(([r,v,m])=>`<div class="rt"><span>${r}</span><b>$${v.toLocaleString("en-US")}</b><em>${m}</em></div>`).join("")}
+ <div class="kv"><span>Load gross</span><b>${money(s.gross)}</b></div><div class="kv"><span>Driver's 90%</span><b>${money(s.share)}</b></div><div class="kv"><span>Fuel</span><b class="neg">−${money(s.fuel)}</b></div><div class="kv"><span>Weekly costs</span><b class="neg">−${money(s.cost)}</b></div>
+ ${s.note?`<p class="note">${s.note}</p>`:""}</article>`}).join("");
+$("dots").innerHTML=ST.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");
+$("car").addEventListener("scroll",e=>{const c=e.target,i=Math.round(c.scrollLeft/(c.firstElementChild.offsetWidth+10));Q("#dots i").forEach((d,k)=>d.classList.toggle("on",k===i))},{passive:true});
+const LN=[
+ {h:"CA ⇄ Phoenix, AZ",rows:[["→ Rialto, CA → Goodyear, AZ","$1,725","418 mi · you keep $1,553"],["→ Rialto, CA → Buckeye, AZ","$1,800","309 mi · you keep $1,620"],["→ Ontario, CA → Phoenix, AZ","$1,200","333 mi · you keep $1,080"],["← Chandler, AZ → Colton, CA","$1,800","335 mi · you keep $1,620"],["← Phoenix, AZ → Baldwin Park, CA","$900","445 mi · you keep $810"]],t:["Round trip 753 mi · your 90%","$3,173"]},
+ {h:"Tampa Bay ⇄ South Florida",rows:[["→ Lakeland → Boynton Beach","$800","181 mi · you keep $720"],["→ Lakeland → Miami","$1,050","295 mi · you keep $945"],["→ Plant City → West Palm Beach","$1,000","243 mi · you keep $900"],["← Miami → Tampa","$600","273 mi · you keep $540"],["← Doral → Tampa","$600","314 mi · you keep $540"]],t:["Round trip 568 mi · your 90%","$1,485"]},
+ {h:"Atlanta ⇄ Savannah, GA",rows:[["→ Hapeville → Savannah","$1,040","you keep $936"],["← Homerville → Powder Springs","$850–$1,100","you keep $765–$990"],["← Rincon → Lithia Springs","$1,100","you keep $990"]],t:["Round trip · your 90%","$1,710–$1,890"]}];
+$("lanes").innerHTML=LN.map(l=>`<div class="lane tilt"><div class="lh"><h4>${l.h}</h4></div>
+ <svg class="route" viewBox="0 0 280 34" preserveAspectRatio="none" aria-hidden="true"><path d="M14 22 C 90 4, 190 30, 266 12" fill="none" stroke="#d0703d" stroke-width="2"/><circle cx="14" cy="22" r="5" fill="#ffcf7a"/><circle cx="266" cy="12" r="5" fill="#ffcf7a"/><g class="truck"><rect x="-7" y="-4" width="14" height="8" rx="2" fill="#f6efe5"/></g></svg>
+ ${l.rows.map(([r,v,m])=>`<div class="rt"><span>${r}</span><b>${v}</b><em>${m}</em></div>`).join("")}<div class="tot"><span>${l.t[0]}</span><b>${l.t[1]}</b></div></div>`).join("")+`<p class="note">Real JIDO loads from 2026. Rates change with the market; examples, not a promise.</p>`;
+const T=["90% of every load","Free plates","Paid 1 week after · Friday","Fuel card · 10–15% off","Free ELD","Free IFTA","Power only","No trailer cost","OTR + regional loops","Any state","No fee to apply"];
+$("tick").innerHTML=[...T,...T].map(t=>`<span>${t}</span>`).join("");
+/* streaks */
+if(!RM){const s=$("streaks");for(let i=0;i<10;i++){const e=document.createElement("i");e.className="streak";e.style.cssText=`top:${66+Math.random()*24}%;left:${60+Math.random()*40}%;width:${60+Math.random()*120}px;--t:${1.8+Math.random()*2}s;--dl:${Math.random()*3}s`;s.appendChild(e)}}
+/* count + reveal */
+const fmt=(v,dec,pre,suf)=>pre+v.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+function count(e){if(e.dataset.done)return;e.dataset.done=1;const to=+e.dataset.count,dec=+(e.dataset.dec||0),pre=e.dataset.pre||"",suf=e.dataset.suf||"";if(RM){e.textContent=fmt(to,dec,pre,suf);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1300),v=to*(1-Math.pow(1-k,4));e.textContent=fmt(v,dec,pre,suf);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function fill(root){root.querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w);root.querySelectorAll(".donut .v").forEach(c=>c.style.strokeDasharray=`${c.dataset.to} 302`);root.querySelectorAll("[data-count]").forEach(count)}
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add("in");if(!en.target.closest("details:not([open])"))fill(en.target);io.unobserve(en.target)}),{threshold:.12});
+Q("#gv .rv").forEach(e=>io.observe(e));
+/* smooth details */
+Q("details.blk").forEach(d=>{const b=d.querySelector(".body");d.querySelector("summary").addEventListener("click",e=>{e.preventDefault();
+ if(d.open){if(RM){d.open=false;return}b.style.height=b.scrollHeight+"px";requestAnimationFrame(()=>b.style.height="0px");b.addEventListener("transitionend",()=>{d.open=false;b.style.height=""},{once:true})}
+ else{d.open=true;fill(d);if(RM)return;b.style.height="0px";requestAnimationFrame(()=>b.style.height=b.scrollHeight+"px");b.addEventListener("transitionend",()=>b.style.height="",{once:true})}})});
+/* parallax + sticky */
+const hph=$("hph"),sticky=$("sticky");
+addEventListener("scroll",()=>{const y=scrollY;if(!RM&&y<600)hph.style.transform=`translateY(${y*.3}px) scale(1.02)`;sticky.classList.toggle("on",y>520&&location.hash!=="#apply")},{passive:true});
+
+
+
+/* ---- v3: tilt, calculator, timeline, scrollspy ---- */
+if(!RM&&matchMedia("(pointer:fine)").matches)document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".tilt");Q(".tilt.tilting").forEach(x=>{if(x!==c){x.classList.remove("tilting");x.style.transform=""}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tilting");c.style.transform=`perspective(800px) rotateX(${-y*7}deg) rotateY(${x*9}deg) translateY(-3px)`});
+if(!RM&&window.DeviceOrientationEvent&&matchMedia("(pointer:coarse)").matches)addEventListener("deviceorientation",e=>{if(e.gamma==null)return;const g=Math.max(-12,Math.min(12,e.gamma))/12,b=Math.max(-12,Math.min(12,(e.beta||0)-45))/12;Q(".stat.tilt,.calc.tilt").forEach(c=>c.style.transform=`perspective(800px) rotateY(${g*5}deg) rotateX(${-b*4}deg)`)});
+const rg=$("rg"),rf=$("rf");let cs={a:12870,f:3594.59,e:8875.41};
+function calcRun(){const g=+rg.value,f=+rf.value,a=g*.9,e=a-f-400;rg.style.setProperty("--f",((g-3000)/17000*100)+"%");rf.style.setProperty("--f",((f-500)/5500*100)+"%");
+ $("cg").textContent="$"+g.toLocaleString("en-US");$("cf").textContent="$"+Math.round(f).toLocaleString("en-US");
+ const from={...cs},to={a,f,e},t0=performance.now();cs=to;const st=t=>{const k=RM?1:Math.min(1,(t-t0)/380),q=1-Math.pow(1-k,3),c=x=>from[x]+(to[x]-from[x])*q;$("c88").textContent=money(c("a"));$("cfu").textContent="−"+money(c("f"));const ev=c("e");$("cer").textContent=(ev<0?"−":"")+money(Math.abs(ev));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+rg.addEventListener("input",calcRun);rf.addEventListener("input",calcRun);
+Q(".presets button").forEach(b=>b.addEventListener("click",()=>{rg.value=b.dataset.g;rf.value=b.dataset.f;calcRun()}));calcRun();
+const tl=$("tl"),snav=Q("#snav a"),secs=snav.map(a=>document.querySelector(a.getAttribute("href")));
+addEventListener("scroll",()=>{const h=innerHeight,r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(h*.7-r.top)/r.height));tl.style.setProperty("--p",p);Q("#tl li").forEach((li,i)=>li.classList.toggle("on",p>=i/3.2));
+ let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<140)cur=i});snav.forEach((a,i)=>a.classList.toggle("on",i===cur&&scrollY>600));const on=snav[cur];if(on&&scrollY>600){const n=$("snav");const L=on.offsetLeft-n.clientWidth/2+on.clientWidth/2;if(Math.abs(n.scrollLeft-L)>40)n.scrollTo({left:L,behavior:RM?"auto":"smooth"})}},{passive:true});
+
+/* ---------- application form (logic unchanged) ---------- */
 "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split(" ").forEach(x=>{const o=document.createElement("option");o.textContent=x;$("st").appendChild(o)});
 const src=(new URLSearchParams(location.search).get("src")||"direct").replace(/[^\w.-]/g,"").slice(0,40);
 const radio=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||"";
-const mark=(el,bad)=>{el.classList.toggle("bad",bad);return !bad};
+const mark=(el,bad)=>{el.classList.remove("bad");if(bad){void el.offsetWidth;el.classList.add("bad")}return !bad};
+/* step progress: a section counts as done when its required answers are in */
+const need=[()=>$("n").value.trim()&&$("ph").value.replace(/\D/g,"").length>=10&&$("st").value,()=>radio("cdl"),()=>radio("own"),()=>radio("run")||$("sd").value];
+function steps(){Q("#af fieldset").forEach((f,i)=>{const ok=!!need[i]();f.classList.toggle("done",ok);$("steps").children[i].style.setProperty("--s",ok?1:0)})}
+$("af").addEventListener("input",steps);$("af").addEventListener("change",steps);
 let sent=false;
 $("af").addEventListener("submit",e=>{
   e.preventDefault(); if(sent) return;
@@ -146,23 +573,17 @@ $("af").addEventListener("submit",e=>{
   ok=mark($("cdlf"),!radio("cdl"))&&ok;
   ok=mark($("ownf"),!radio("own"))&&ok;
   ok=mark($("csf"),!$("cs").checked)&&ok;
-  if(!ok){document.querySelector(".bad").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(!ok){document.querySelector("#av .bad").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});return}
   sent=true;
   const id="JIDO-"+Date.now().toString(36).toUpperCase();
-  const body=[
-    `Application ID: ${id}`,
-    `Name: ${v("n")}`,`Phone: ${d}`,`Email: ${em||"-"}`,
-    `Home: ${v("ct")?v("ct")+", ":""}${v("st")}`,
-    `Class A CDL: ${radio("cdl")}`,`Experience: ${v("xp")||"-"}`,
-    `Truck: ${[v("ty"),v("tm")].filter(Boolean).join(" ")||"-"}`,`Truck is: ${radio("own")}`,
-    `Leased on now: ${radio("cur")||"-"}`,`Runs: ${radio("run")||"-"}`,`Start: ${v("sd")||"-"}`,
-    `Notes: ${v("nt")||"-"}`,
-    `Contact consent: yes (${new Date().toISOString()})`,
-    `Source: jidofreight.com/apply · ${src}`
-  ].join("\n");
+  const body=[`Application ID: ${id}`,`Name: ${v("n")}`,`Phone: ${d}`,`Email: ${em||"-"}`,`Home: ${v("ct")?v("ct")+", ":""}${v("st")}`,`Class A CDL: ${radio("cdl")}`,`Experience: ${v("xp")||"-"}`,`Truck: ${[v("ty"),v("tm")].filter(Boolean).join(" ")||"-"}`,`Truck is: ${radio("own")}`,`Leased on now: ${radio("cur")||"-"}`,`Runs: ${radio("run")||"-"}`,`Start: ${v("sd")||"-"}`,`Notes: ${v("nt")||"-"}`,`Contact consent: yes (${new Date().toISOString()})`,`Source: jidofreight.com/apply · ${src}`].join("\n");
   location.href=`mailto:management@jidofreight.com?subject=${encodeURIComponent("Owner-operator application "+id)}&body=${encodeURIComponent(body)}`;
-  $("af").style.display="none"; $("ok").style.display="grid"; window.scrollTo(0,0);
+  $("af").style.display="none"; $("ok").style.display="grid"; Q("#steps i").forEach(i=>i.style.setProperty("--s",1)); window.scrollTo(0,0);
 });
+function route(){const a=location.hash==="#apply"||location.pathname.startsWith("/apply");$("gv").hidden=a;$("av").hidden=!a;document.body.classList.toggle("on-apply",a);sticky.classList.remove("on");if(a||!location.hash)window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
 </script>
+
+
 </body>
 </html>
