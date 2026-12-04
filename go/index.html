@@ -559,6 +559,9 @@ const mark=(el,bad)=>{el.classList.remove("bad");if(bad){void el.offsetWidth;el.
 const need=[()=>$("n").value.trim()&&$("ph").value.replace(/\D/g,"").length>=10&&$("st").value,()=>radio("cdl"),()=>radio("own"),()=>radio("run")||$("sd").value];
 function steps(){Q("#af fieldset").forEach((f,i)=>{const ok=!!need[i]();f.classList.toggle("done",ok);$("steps").children[i].style.setProperty("--s",ok?1:0)})}
 $("af").addEventListener("input",steps);$("af").addEventListener("change",steps);
+/* Applications go straight to the JIDO CRM (2026-12-04); the e-mail app opens only if that fails. */
+const JIDO_API="https://hrpndqcnvrdtcczixcfr.supabase.co/rest/v1/rpc/submit_application",JIDO_KEY="sb_publishable_g9Mfi3wZ6Uq9NwdFDsI3Gw_HqPqb3Jj";
+function jidoSend(p,mail){fetch(JIDO_API,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:JIDO_KEY},body:JSON.stringify({p})}).then(r=>{if(!r.ok)throw new Error(r.status)}).catch(()=>{location.href=mail})}
 let sent=false;
 $("af").addEventListener("submit",e=>{
   e.preventDefault(); if(sent) return;
@@ -577,7 +580,7 @@ $("af").addEventListener("submit",e=>{
   sent=true;
   const id="JIDO-"+Date.now().toString(36).toUpperCase();
   const body=[`Application ID: ${id}`,`Name: ${v("n")}`,`Phone: ${d}`,`Email: ${em||"-"}`,`Home: ${v("ct")?v("ct")+", ":""}${v("st")}`,`Class A CDL: ${radio("cdl")}`,`Experience: ${v("xp")||"-"}`,`Truck: ${[v("ty"),v("tm")].filter(Boolean).join(" ")||"-"}`,`Truck is: ${radio("own")}`,`Leased on now: ${radio("cur")||"-"}`,`Runs: ${radio("run")||"-"}`,`Start: ${v("sd")||"-"}`,`Notes: ${v("nt")||"-"}`,`Contact consent: yes (${new Date().toISOString()})`,`Source: jidofreight.com/apply · ${src}`].join("\n");
-  location.href=`mailto:management@jidofreight.com?subject=${encodeURIComponent("Owner-operator application "+id)}&body=${encodeURIComponent(body)}`;
+  jidoSend({ref:id,name:v("n"),phone:d,email:em,state:v("st"),city:v("ct"),cdl:radio("cdl"),experience:v("xp"),truck:[v("ty"),v("tm")].filter(Boolean).join(" "),truck_is:radio("own"),leased_on:radio("cur"),runs:radio("run"),start:v("sd"),notes:v("nt"),consent:"yes",src,page:location.pathname.startsWith("/apply")?"apply":"go"},`mailto:management@jidofreight.com?subject=${encodeURIComponent("Owner-operator application "+id)}&body=${encodeURIComponent(body)}`);
   $("af").style.display="none"; $("ok").style.display="grid"; Q("#steps i").forEach(i=>i.style.setProperty("--s",1)); window.scrollTo(0,0);
 });
 function route(){const a=location.hash==="#apply"||location.pathname.startsWith("/apply");$("gv").hidden=a;$("av").hidden=!a;document.body.classList.toggle("on-apply",a);sticky.classList.remove("on");if(a||!location.hash)window.scrollTo(0,0)}
