@@ -479,14 +479,14 @@ details.blk[open]>summary .go{transform:rotate(90deg);background:var(--copper);c
       <div class="f"><label for="sd">When can you start?</label><select id="sd"><option value="">Select…</option><option>Right away</option><option>In 1–2 weeks</option><option>In a month or more</option></select></div>
       <div class="f"><label for="nt">Anything we should know?</label><textarea id="nt" placeholder="Best time to call, questions…"></textarea></div>
     </fieldset>
-    <div class="f" id="csf"><label class="consent"><input type="checkbox" id="cs"><span>By checking this box I agree that JIDO FREIGHT LLC may call and text me about owner-operator work at the number above, including automated texts. Consent is not a condition of applying. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="/sms-terms/" target="_blank">SMS Terms</a> · <a href="/privacy/" target="_blank">Privacy</a>. Applying does not guarantee a lease.</span></label><div class="err">Please allow us to contact you.</div></div>
+    <div class="f" id="csf"><label class="consent"><input type="checkbox" id="cs"><span>By checking this box I agree that JIDO FREIGHT LLC may call and text me about owner-operator work at the number above, including automated texts. Consent is not a condition of applying. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="/sms-terms/" target="_blank">SMS Terms</a> · <a href="/privacy/" target="_blank">Privacy</a>. Applying does not guarantee a lease.</span></label></div>
     <button class="submit" type="submit">Send application</button>
     <p class="fine">Questions? Call or text <a href="tel:+15136533844">(513) 653-3844</a><br>JIDO FREIGHT LLC · USDOT 3529949 · MC-1174807 · Euclid, OH</p>
   </form>
   <section class="ok" id="ok" aria-live="polite">
     <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l4 4 10-10"/></svg></div>
     <h2>Application received</h2>
-    <p>We got your application. A JIDO recruiter will call or text you soon.<br>Want to talk now? Call us:</p>
+    <p>We got your application. A JIDO recruiter will call you soon.<br>Want to talk now? Call us:</p>
     <a class="call" href="tel:+15136533844">Call (513) 653-3844</a>
     <p style="margin-top:14px"><a href="/" style="color:var(--muted)">Back to JIDO</a></p>
   </section>
@@ -575,12 +575,12 @@ $("af").addEventListener("submit",e=>{
   ok=mark($("st").closest(".f"),!v("st"))&&ok;
   ok=mark($("cdlf"),!radio("cdl"))&&ok;
   ok=mark($("ownf"),!radio("own"))&&ok;
-  ok=mark($("csf"),!$("cs").checked)&&ok;
   if(!ok){document.querySelector("#av .bad").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});return}
   sent=true;
+  const cs=$("cs").checked?"yes":"no";   /* optional: without it the driver is called, never texted */
   const id="JIDO-"+Date.now().toString(36).toUpperCase();
-  const body=[`Application ID: ${id}`,`Name: ${v("n")}`,`Phone: ${d}`,`Email: ${em||"-"}`,`Home: ${v("ct")?v("ct")+", ":""}${v("st")}`,`Class A CDL: ${radio("cdl")}`,`Experience: ${v("xp")||"-"}`,`Truck: ${[v("ty"),v("tm")].filter(Boolean).join(" ")||"-"}`,`Truck is: ${radio("own")}`,`Leased on now: ${radio("cur")||"-"}`,`Runs: ${radio("run")||"-"}`,`Start: ${v("sd")||"-"}`,`Notes: ${v("nt")||"-"}`,`Contact consent: yes (${new Date().toISOString()})`,`Source: jidofreight.com/apply · ${src}`].join("\n");
-  jidoSend({ref:id,name:v("n"),phone:d,email:em,state:v("st"),city:v("ct"),cdl:radio("cdl"),experience:v("xp"),truck:[v("ty"),v("tm")].filter(Boolean).join(" "),truck_is:radio("own"),leased_on:radio("cur"),runs:radio("run"),start:v("sd"),notes:v("nt"),consent:"yes",src,page:location.pathname.startsWith("/apply")?"apply":"go"},`mailto:management@jidofreight.com?subject=${encodeURIComponent("Owner-operator application "+id)}&body=${encodeURIComponent(body)}`);
+  const body=[`Application ID: ${id}`,`Name: ${v("n")}`,`Phone: ${d}`,`Email: ${em||"-"}`,`Home: ${v("ct")?v("ct")+", ":""}${v("st")}`,`Class A CDL: ${radio("cdl")}`,`Experience: ${v("xp")||"-"}`,`Truck: ${[v("ty"),v("tm")].filter(Boolean).join(" ")||"-"}`,`Truck is: ${radio("own")}`,`Leased on now: ${radio("cur")||"-"}`,`Runs: ${radio("run")||"-"}`,`Start: ${v("sd")||"-"}`,`Notes: ${v("nt")||"-"}`,`Text consent: ${cs} (${new Date().toISOString()})`,`Source: jidofreight.com/apply · ${src}`].join("\n");
+  jidoSend({ref:id,name:v("n"),phone:d,email:em,state:v("st"),city:v("ct"),cdl:radio("cdl"),experience:v("xp"),truck:[v("ty"),v("tm")].filter(Boolean).join(" "),truck_is:radio("own"),leased_on:radio("cur"),runs:radio("run"),start:v("sd"),notes:v("nt"),consent:cs,src,page:location.pathname.startsWith("/apply")?"apply":"go"},`mailto:management@jidofreight.com?subject=${encodeURIComponent("Owner-operator application "+id)}&body=${encodeURIComponent(body)}`);
   $("af").style.display="none"; $("ok").style.display="grid"; Q("#steps i").forEach(i=>i.style.setProperty("--s",1)); window.scrollTo(0,0);
 });
 function route(){const a=location.hash==="#apply"||location.pathname.startsWith("/apply");$("gv").hidden=a;$("av").hidden=!a;document.body.classList.toggle("on-apply",a);sticky.classList.remove("on");if(a||!location.hash)window.scrollTo(0,0)}

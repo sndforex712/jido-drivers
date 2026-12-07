@@ -578,14 +578,13 @@ footer a{color:#e6ded2}
         <div class="field"><label for="truck">Your truck <span class="o">(year, make, model — optional)</span></label><input id="truck" name="truck" placeholder="2021 Freightliner Cascadia"></div>
         <div class="field" id="consentfield">
           <label class="consent"><input type="checkbox" id="consent"><span>By checking this box I agree that JIDO FREIGHT LLC may call and text me about owner-operator work at the number above, including automated texts. Consent is not a condition of applying. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="/sms-terms/" target="_blank">SMS Terms</a> · <a href="/privacy/" target="_blank">Privacy</a>. Applying does not guarantee a lease.</span></label>
-          <div class="err">Please allow us to contact you.</div>
         </div>
         <button class="btn btn-solid" type="submit">Submit application <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
         <p class="alt">Or call <a href="tel:+15136533844">(513) 653-3844</a></p>
       </form>
       <div class="success" id="success" role="status" aria-live="polite">
         <h3 class="d">Application received</h3>
-        <p>We got your application. A JIDO recruiter will call or text you soon. Want to talk now? Call <a href="tel:+15136533844" style="color:var(--copper);font-weight:700">(513) 653-3844</a>.</p>
+        <p>We got your application. A JIDO recruiter will call you soon. Want to talk now? Call <a href="tel:+15136533844" style="color:var(--copper);font-weight:700">(513) 653-3844</a>.</p>
       </div>
     </div>
   </div>
@@ -666,11 +665,12 @@ form.addEventListener("submit",e=>{e.preventDefault();if(sent)return;
   const v=id=>document.getElementById(id).value.trim();
   const digits=v("phone").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");
   let ok=true;ok=mark("fname",!v("fname"))&&ok;ok=mark("phone",digits.length!==10)&&ok;ok=mark("email",!!v("email")&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email")))&&ok;
-  ok=mark("state",!v("state"))&&ok;ok=mark("exp",!v("exp"))&&ok;ok=mark("consent",!document.getElementById("consent").checked)&&ok;
+  ok=mark("state",!v("state"))&&ok;ok=mark("exp",!v("exp"))&&ok;
   if(!ok){const f=form.querySelector(".invalid input,.invalid select");if(f)f.focus();return;}
-  sent=true;const id="JIDO-"+Date.now().toString(36).toUpperCase();
-  const body=[`Application ID: ${id}`,`Name: ${v("fname")}`,`Phone: ${digits}`,`Email: ${v("email")||"-"}`,`Home state: ${v("state")}`,`CDL-A experience: ${v("exp")}`,`Truck: ${v("truck")||"-"}`,`Contact consent: yes`,`Source: owner-operator landing page`].join("\n");
-  jidoSend({ref:id,name:v("fname"),phone:digits,email:v("email"),state:v("state"),experience:v("exp"),truck:v("truck"),consent:"yes",src:(new URLSearchParams(location.search).get("src")||"direct").replace(/[^\w.-]/g,"").slice(0,40),page:"home"},`mailto:management@jidofreight.com?subject=${encodeURIComponent("Owner-operator application "+id)}&body=${encodeURIComponent(body)}`);
+  sent=true;const cs=document.getElementById("consent").checked?"yes":"no"; /* optional: without it the driver is called, never texted */
+  const id="JIDO-"+Date.now().toString(36).toUpperCase();
+  const body=[`Application ID: ${id}`,`Name: ${v("fname")}`,`Phone: ${digits}`,`Email: ${v("email")||"-"}`,`Home state: ${v("state")}`,`CDL-A experience: ${v("exp")}`,`Truck: ${v("truck")||"-"}`,`Text consent: ${cs}`,`Source: owner-operator landing page`].join("\n");
+  jidoSend({ref:id,name:v("fname"),phone:digits,email:v("email"),state:v("state"),experience:v("exp"),truck:v("truck"),consent:cs,src:(new URLSearchParams(location.search).get("src")||"direct").replace(/[^\w.-]/g,"").slice(0,40),page:"home"},`mailto:management@jidofreight.com?subject=${encodeURIComponent("Owner-operator application "+id)}&body=${encodeURIComponent(body)}`);
   form.style.display="none";document.getElementById("success").style.display="block";});
 </script>
 </body>
